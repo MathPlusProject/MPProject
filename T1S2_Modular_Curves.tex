@@ -1,43 +1,19 @@
 \section{Modular Curves}\label{Sec:MF_modular_curves}
 \subsection{Riemann Surfaces}\label{Sec:MF_Riemann_surfaces}
-\begin{definition}
-    A \termino{complete one-dimensional complex atlas} on a Hausdorff topological space $X$ is a collection $\{(U_i, \varphi_i)\}_{i \in I}$ satisfying:
-    \begin{enumerate}[label=(\arabic*)]
-        \item $\{U_i\}_{i \in I}$ is an open cover of $X$.
-        \item Each $\varphi_i : U_i \to \bbC$ is a homeomorphism onto its image.
-        % The notes do not explicitly require the chart images to be open in C; this was reported and remains pending confirmation.
-        \item For every $i, j \in I$, the transition map
-        \[
-            \varphi_j \circ \varphi_i^{-1} : \varphi_i(U_i \cap U_j) \to \varphi_j(U_i \cap U_j)
-        \]
-        is holomorphic.
-        \item If $V \subseteq X$ is open and $\psi : V \to \bbC$ is a homeomorphism onto its image such that $\psi \circ \varphi_i^{-1}$ is holomorphic on $\varphi_i(U_i \cap V)$ for every $i \in I$, then $(V, \psi)$ belongs to the atlas.
-    \end{enumerate}
-\end{definition}
 
-\begin{definition}
-    A \termino{Riemann surface} is a connected Hausdorff topological space equipped with a complete one-dimensional complex atlas. It is \termino{compact} if its underlying topological space is compact.
-\end{definition}
+Recall that a \phantomsection\label{Use:Def:CG_riemann_surface:1}\namelink{Def:CG_riemann_surface}{Riemann surface} is a connected complex manifold of complex dimension $1$. It is \termino{compact}\index[en]{compact@compact}\index[zh]{jin@紧} if its underlying topological space is compact.
 
 \begin{example}
     \leavevmode
     \begin{enumerate}[label=(\arabic*)]
-        \item Noncompact examples include $\bbC$, connected subsets of $\bbC$ and modular curves $Y(\Gamma)$.
-        % The notes say "connected subsets"; the missing openness condition was reported and remains pending confirmation.
+        \item Noncompact examples include nonempty connected open subsets of $\bbC$ (including $\bbC$ itself) and modular curves $Y(\Gamma)$.
         \item Compact examples include the Riemann sphere $\widehat{\bbC} = \bbC \cup \{\infty\}$, complex tori $\bbC/\Lambda$, modular curves $X(\Gamma)$ and $g$-holed tori.
     \end{enumerate}
 \end{example}
 
-\begin{definition}\label{Def:MF_holomorphic_map}
-    A map $f : X \to Y$ between Riemann surfaces is \termino{holomorphic} if it is continuous and, for every chart $(U, \varphi)$ on $X$ and $(V, \psi)$ on $Y$ with $f(U) \subseteq Y$, the coordinate expression
-    \[
-        \psi \circ f \circ \varphi^{-1} : \varphi(U) \to \psi(V)
-    \]
-    is holomorphic.
-    % The notes write f(U) subset Y; replacing Y by V was proposed and remains pending confirmation.
-\end{definition}
+For maps between Riemann surfaces, we use the definition of a \phantomsection\label{Use:Def:CG_holomorphic_map:1}\namelink{Def:CG_holomorphic_map}{holomorphic map} between complex manifolds.
 
-\begin{proposition}[Local Normal Form]\label{Prop:MF_local_normal_form}
+\begin{proposition}[Local Normal Form]\label{Prop:MF_local_normal_form}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_local_normal_form:1}.}}\par\nobreak
     Let $f : X \to Y$ be a nonconstant holomorphic map between Riemann surfaces, $x \in X$ and $y = f(x)$. There exist an integer $e_x > 0$ and charts $(U, \varphi)$ on $X$ and $(V, \psi)$ on $Y$ such that:
     \begin{enumerate}[label=(\arabic*)]
         \item $x \in U$, $\varphi(x) = 0$, $y \in V$ and $\psi(y) = 0$.
@@ -62,13 +38,13 @@
 \end{proof}
 
 \begin{definition}\label{Def:MF_ramification}
-    Let $f : X \to Y$ be a nonconstant holomorphic map. The integer $e_x$ in \propref{Prop:MF_local_normal_form} is the \termino{ramification index} at $x$. A point $x$ is a \termino{ramification point} if $e_x > 1$. Write
+    Let $f : X \to Y$ be a nonconstant holomorphic map. The integer $e_x$ in \phantomsection\label{Use:Prop:MF_local_normal_form:1}\propref{Prop:MF_local_normal_form} is the \termino{ramification index}\index[en]{ramification index@ramification index}\index[zh]{fenqizhishu@分歧指数} at $x$. A point $x$ is a \termino{ramification point}\index[en]{ramification point@ramification point}\index[zh]{fenqidian@分歧点} if $e_x > 1$. Write
     \[
         R(f) \defeq \{x \in X \mid e_x > 1\}.
     \]
 \end{definition}
 
-\begin{corollary}\label{Cor:MF_discrete_fibres}
+\begin{corollary}\label{Cor:MF_discrete_fibres}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_discrete_fibres:1}.}}\par\nobreak
     Let $f : X \to Y$ be a nonconstant holomorphic map between Riemann surfaces.
     \begin{enumerate}[label=(\arabic*)]
         \item For every $y \in Y$, the fibre $f^{-1}(y)$ is a closed discrete subset of $X$.
@@ -81,7 +57,7 @@
     Locally, $f$ has the form $z \mapsto z^m$, which has discrete fibres and at most one ramification point, namely $0$ when $m > 1$. The fibre is closed by continuity, and the local normal form also shows that the complement of $R(f)$ is open. Closed discrete subsets of a compact space are finite.
 \end{proof}
 
-\begin{corollary}\label{Cor:MF_open_map}
+\begin{corollary}\label{Cor:MF_open_map}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_open_map:1}.}}\par\nobreak
     A nonconstant holomorphic map between Riemann surfaces is open.
 \end{corollary}
 
@@ -89,21 +65,21 @@
     Locally, the map has the form $z \mapsto z^m$, which is open.
 \end{proof}
 
-\begin{corollary}\label{Cor:MF_compact_surjective}
+\begin{corollary}\label{Cor:MF_compact_surjective}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_compact_surjective:1}.}}\par\nobreak
     Let $f : X \to Y$ be a holomorphic map between Riemann surfaces. If $X$ is compact, then $f$ is either constant or surjective.
 \end{corollary}
 
 \begin{proof}
     Assume $f$ is nonconstant.
     \begin{itemize}
-        \item $f(X)$ is open in $Y$ by \corref{Cor:MF_open_map}.
+        \item $f(X)$ is open in $Y$ by \phantomsection\label{Use:Cor:MF_open_map:1}\corref{Cor:MF_open_map}.
         \item $f(X)$ is compact. Since $Y$ is Hausdorff, $f(X)$ is closed in $Y$.
     \end{itemize}
     Since $Y$ is connected, $f(X) = Y$.
 \end{proof}
 
 \begin{thmdef}[Degree]\label{Def:MF_degree}
-    Let $f : X \to Y$ be a holomorphic map between Riemann surfaces with $X$ compact. The \termino{degree} of $f$ is the integer
+    Let $f : X \to Y$ be a holomorphic map between Riemann surfaces with $X$ compact. The \termino{degree}\index[en]{degree@degree}\index[zh]{yingshedecishu@映射的次数} of $f$ is the integer
     \[
         \deg(f) \defeq \sum_{x \in f^{-1}(y)}e_x,
     \]
@@ -118,7 +94,7 @@
 
 \subsection{Complex Tori}\label{Sec:MF_complex_tori}
 \begin{definition}\label{Def:MF_lattice}
-    A \termino{lattice} in $\bbC$ is a subgroup
+    A \termino{lattice}\index[en]{lattice@lattice}\index[zh]{ge@格} in $\bbC$ is a subgroup
     \[
         \Lambda = \bbZ\omega_1 \oplus \bbZ\omega_2 \subseteq \bbC,
     \]
@@ -128,27 +104,27 @@
 We adopt the convention that $\omega_1/\omega_2 \in \calH$.
 
 \begin{lemma}\label{Lem:MF_lattice_basis}
-    Let $\Lambda = \bbZ\omega_1 \oplus \bbZ\omega_2$ and $\Lambda' = \bbZ\omega'_1 \oplus \bbZ\omega'_2$ be lattices with bases satisfying the above convention. Then $\Lambda = \Lambda'$ if and only if there exists $g \in \SL_2(\bbZ)$ such that
+    Let $\Lambda = \bbZ\omega_1 \oplus \bbZ\omega_2$ and $\Lambda' = \bbZ\omega'_1 \oplus \bbZ\omega'_2$ be lattices with bases satisfying the above convention. Then $\Lambda = \Lambda'$ if and only if there exists $\gamma \in \SL_2(\bbZ)$ such that
     \[
-        \begin{pmatrix}\omega'_1\\ \omega'_2\end{pmatrix} = g\begin{pmatrix}\omega_1\\ \omega_2\end{pmatrix}.
+        \begin{pmatrix}\omega'_1\\ \omega'_2\end{pmatrix} = \gamma\begin{pmatrix}\omega_1\\ \omega_2\end{pmatrix}.
     \]
 \end{lemma}
 
 \begin{proof}
     \leavevmode
     \begin{enumerate}[label=(\arabic*)]
-        \item Suppose $\Lambda = \Lambda'$. There exists $g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \GL_2(\bbZ)$ taking one basis to the other. Put $z = \omega_1/\omega_2$ and $z' = \omega'_1/\omega'_2$. Then
+        \item Suppose $\Lambda = \Lambda'$. There exists $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \GL_2(\bbZ)$ taking one basis to the other. Put $z = \omega_1/\omega_2$ and $z' = \omega'_1/\omega'_2$. Then
         \[
-            gz = \frac{az + b}{cz + c} = \frac{a\omega_1 + b\omega_2}{c\omega_1 + d\omega_2} = \frac{\omega'_1}{\omega'_2} = z'.
+            \gamma z = \frac{az + b}{cz + c} = \frac{a\omega_1 + b\omega_2}{c\omega_1 + d\omega_2} = \frac{\omega'_1}{\omega'_2} = z'.
         \]
         % The first denominator cz+c is transcribed from the handwritten notes; changing it to cz+d was proposed and remains pending confirmation.
-        Since $z, z' \in \calH$, \propref{Prop:MF_imaginary_part} implies $\det(g) > 0$. As $\det(g) = \pm 1$, we have $\det(g) = 1$.
+        Since $z, z' \in \calH$, \phantomsection\label{Use:Prop:MF_imaginary_part:1}\propref{Prop:MF_imaginary_part} implies $\det(\gamma) > 0$. As $\det(\gamma) = \pm 1$, we have $\det(\gamma) = 1$.
         \item Conversely, a matrix in $\SL_2(\bbZ)$ is an invertible integral change of basis, so the two bases generate the same lattice.
     \end{enumerate}
 \end{proof}
 
 \begin{definition}\label{Def:MF_complex_torus}
-    A \termino{complex torus} is a quotient of $\bbC$ by a lattice $\Lambda$:
+    A \termino{complex torus}\index[en]{complex torus@complex torus}\index[zh]{fuhuanmian@复环面} is a quotient of $\bbC$ by a lattice $\Lambda$:
     \[
         \bbC/\Lambda = \{z + \Lambda \mid z \in \bbC\}.
     \]
@@ -160,10 +136,10 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
         \item A complex torus is an abelian group, as a quotient of $(\bbC, +)$ by $\Lambda$.
         \item A complex torus is a compact Riemann surface.
     \end{itemize}
-    In particular, a holomorphic map $\bbC/\Lambda \to \bbC/\Lambda'$ is either constant or surjective by \corref{Cor:MF_compact_surjective}.
+    In particular, a holomorphic map $\bbC/\Lambda \to \bbC/\Lambda'$ is either constant or surjective by \phantomsection\label{Use:Cor:MF_compact_surjective:1}\corref{Cor:MF_compact_surjective}.
 \end{remark}
 
-\begin{proposition}\label{Prop:MF_torus_maps}
+\begin{proposition}\label{Prop:MF_torus_maps}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_torus_maps:1}.}}\par\nobreak
     Let $f : \bbC/\Lambda \to \bbC/\Lambda'$ be holomorphic. There exist $m, b \in \bbC$ such that:
     \begin{enumerate}[label=(\arabic*)]
         \item $m\Lambda \subseteq \Lambda'$.
@@ -200,7 +176,7 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
     \end{enumerate}
 \end{proof}
 
-\begin{proposition}\label{Prop:MF_torus_homomorphism}
+\begin{proposition}\label{Prop:MF_torus_homomorphism}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_torus_homomorphism:1}.}}\par\nobreak
     Let $f : \bbC/\Lambda \to \bbC/\Lambda'$ be the holomorphic map $f(z + \Lambda) = mz + b + \Lambda'$ with $m\Lambda \subseteq \Lambda'$. The following are equivalent:
     \begin{enumerate}[label=(\arabic*)]
         \item $f$ is a group homomorphism.
@@ -227,11 +203,11 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
 \end{corollary}
 
 \begin{proof}
-    Apply \propref{Prop:MF_torus_maps} and \propref{Prop:MF_torus_homomorphism}.
+    Apply \phantomsection\label{Use:Prop:MF_torus_maps:1}\propref{Prop:MF_torus_maps} and \phantomsection\label{Use:Prop:MF_torus_homomorphism:1}\propref{Prop:MF_torus_homomorphism}.
 \end{proof}
 
 \begin{definition}\label{Def:MF_isogeny}
-    A nonzero holomorphic group homomorphism between complex tori is an \termino{isogeny}.
+    A nonzero holomorphic group homomorphism between complex tori is an \termino{isogeny}\index[en]{isogeny@isogeny}\index[zh]{tongyuan@同源}.
 \end{definition}
 
 \begin{remark}
@@ -239,7 +215,7 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
     \[
         \ker(f) = m^{-1}\Lambda'/\Lambda = f^{-1}(\{0\})
     \]
-    is finite by \corref{Cor:MF_discrete_fibres}.
+    is finite by \phantomsection\label{Use:Cor:MF_discrete_fibres:1}\corref{Cor:MF_discrete_fibres}.
 \end{remark}
 
 \begin{example}[Multiplication by an Integer]\label{Ex:MF_multiplication}
@@ -255,7 +231,7 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
     \[
         E[m] \defeq \ker([m] : E \to E)
     \]
-    for its \termino{$m$-torsion subgroup}.
+    for its \termino{$m$-torsion subgroup}\index[en]{m-torsion subgroup@$m$-torsion subgroup}\index[zh]{mnaoziqun@$m$-挠子群}.
 \end{example}
 
 \begin{example}[Quotient by a Cyclic Subgroup]\label{Ex:MF_cyclic_quotient}
@@ -308,7 +284,7 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
 \end{proof}
 
 \begin{thmdef}[Dual Isogeny]\label{Def:MF_dual_isogeny}
-    Let $f : \bbC/\Lambda \to \bbC/\Lambda'$ be an isogeny given by $f(z + \Lambda) = mz + \Lambda'$. Choose a basis $\{\omega'_1, \omega'_2\}$ of $\Lambda'$ and positive integers $m_1, m_2$ such that $\{m_1\omega'_1, m_2\omega'_2\}$ is a basis of $m\Lambda$. The \termino{dual isogeny} of $f$ is
+    Let $f : \bbC/\Lambda \to \bbC/\Lambda'$ be an isogeny given by $f(z + \Lambda) = mz + \Lambda'$. Choose a basis $\{\omega'_1, \omega'_2\}$ of $\Lambda'$ and positive integers $m_1, m_2$ such that $\{m_1\omega'_1, m_2\omega'_2\}$ is a basis of $m\Lambda$. The \termino{dual isogeny}\index[en]{dual isogeny@dual isogeny}\index[zh]{duioutongyuan@对偶同源} of $f$ is
     \[
         \widehat f : \bbC/\Lambda' \to \bbC/\Lambda, \quad z + \Lambda' \mapsto \frac{m_1m_2}{m}z + \Lambda.
     \]
@@ -338,7 +314,7 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
     Further properties of dual isogenies are left as exercises.
 \end{remarkstar}
 
-\begin{definition}[Weil Pairing]\label{Def:MF_Weil_pairing}
+\begin{definition}[Weil Pairing]\label{Def:MF_Weil_pairing}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_Weil_pairing:1}.}}\par\nobreak
     Let $E = \bbC/\Lambda$ and $N \in \bbN_{>0}$. Choose a basis $\{\omega_1, \omega_2\}$ of $\Lambda$ with $\omega_1/\omega_2 \in \calH$. Then
     \[
         E[N] \cong (\bbZ/N\bbZ)^2 = \left\langle\frac{\omega_1}{N} + \Lambda\right\rangle \times \left\langle\frac{\omega_2}{N} + \Lambda\right\rangle.
@@ -351,7 +327,7 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
     \[
         \mu_N = \{z \in \bbC \mid z^N = 1\} = \left\langle e^{2\pi i/N}\right\rangle.
     \]
-    The \termino{Weil pairing} is
+    The \termino{Weil pairing}\index[en]{weil pairing@Weil pairing}\index[zh]{weilpeidui@Weil 配对} is
     \[
         e_N : E[N] \times E[N] \to \mu_N, \quad (P, Q) \mapsto \exp\left(\frac{2\pi i}{N}\det(\gamma_{P,Q})\right),
     \]
@@ -366,10 +342,10 @@ We adopt the convention that $\omega_1/\omega_2 \in \calH$.
 Let $\Lambda$ be a lattice.
 
 \begin{definition}\label{Def:MF_elliptic_function}
-    An \termino{elliptic function} with respect to $\Lambda$ is a meromorphic $\Lambda$-periodic function $f : \bbC \to \widehat{\bbC}$. By periodicity, it induces a map $\bbC/\Lambda \to \widehat{\bbC}$.
+    An \termino{elliptic function}\index[en]{elliptic function@elliptic function}\index[zh]{tuoyuanhanshu@椭圆函数} with respect to $\Lambda$ is a meromorphic $\Lambda$-periodic function $f : \bbC \to \widehat{\bbC}$. By periodicity, it induces a map $\bbC/\Lambda \to \widehat{\bbC}$.
 \end{definition}
 
-\begin{lemma}\label{Lem:MF_constant_elliptic_function}
+\begin{lemma}\label{Lem:MF_constant_elliptic_function}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_constant_elliptic_function:1}.}}\par\nobreak
     \leavevmode
     \begin{enumerate}[label=(\roman*)]
         \item A holomorphic elliptic function is constant.
@@ -394,7 +370,7 @@ Let $\Lambda$ be a lattice.
     \end{enumerate}
 \end{proof}
 
-\begin{theorem}\label{Thm:MF_elliptic_residues}
+\begin{theorem}\label{Thm:MF_elliptic_residues}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Thm:MF_elliptic_residues:1}.}}\par\nobreak
     Let $f$ be an elliptic function with respect to $\Lambda$. Choose $z_0 \in \bbC$ and a basis $\{\omega_1, \omega_2\}$ of $\Lambda$, and put
     \[
         D = \{z_0 + t_1\omega_1 + t_2\omega_2 \mid t_1, t_2 \in [0, 1)\}.
@@ -433,11 +409,11 @@ Let $\Lambda$ be a lattice.
 \end{proof}
 
 \begin{definition}\label{Def:MF_elliptic_order}
-    The \termino{order} of an elliptic function $f$ is the number of its poles in a fundamental domain $D$, counted with multiplicity.
+    The \termino{order}\index[en]{order@order}\index[zh]{tuoyuanhanshudejie@椭圆函数的阶} of an elliptic function $f$ is the number of its poles in a fundamental domain $D$, counted with multiplicity.
 \end{definition}
 
 \begin{remark}
-    By \thmref{Thm:MF_elliptic_residues}(ii), the order of a nonzero elliptic function also equals the number of its zeros in $D$, counted with multiplicity.
+    By \phantomsection\label{Use:Thm:MF_elliptic_residues:1}\thmref{Thm:MF_elliptic_residues}(ii), the order of a nonzero elliptic function also equals the number of its zeros in $D$, counted with multiplicity.
 \end{remark}
 
 \begin{corollary}\label{Cor:MF_elliptic_order}
@@ -447,14 +423,14 @@ Let $\Lambda$ be a lattice.
 \begin{proof}
     \leavevmode
     \begin{enumerate}[label=\textbf{Case~\arabic*}]
-        \item If the order is $0$, then $f$ is holomorphic, hence constant by \lemref{Lem:MF_constant_elliptic_function}(i).
+        \item If the order is $0$, then $f$ is holomorphic, hence constant by \phantomsection\label{Use:Lem:MF_constant_elliptic_function:1}\lemref{Lem:MF_constant_elliptic_function}(i).
         \item If the order is $1$, then $f$ has a single simple pole in $D$, say at $z_0$. By \thmref{Thm:MF_elliptic_residues}(i), $\operatorname{res}_{z_0}(f) = 0$, so this singularity is removable. Hence $f$ is holomorphic and therefore constant.
     \end{enumerate}
     Both cases contradict the assumption that $f$ is nonconstant.
 \end{proof}
 
 \begin{definition}\label{Def:MF_Weierstrass}
-    The \termino{Weierstrass $\wp$-function} with respect to $\Lambda$ is
+    The \termino{Weierstrass $\wp$-function}\index[en]{weierstrass wp-function@Weierstrass $\wp$-function}\index[zh]{weierstrasswphanshu@Weierstrass $\wp$ 函数} with respect to $\Lambda$ is
     \[
         \wp_\Lambda(z) = \frac{1}{z^2} + \sideset{}{'}\sum_{\omega \in \Lambda}\left(\frac{1}{(z - \omega)^2} - \frac{1}{\omega^2}\right).
     \]
@@ -462,7 +438,7 @@ Let $\Lambda$ be a lattice.
 \end{definition}
 
 \begin{definition}\label{Def:MF_lattice_Eisenstein}
-    Let $k > 2$ be an even integer. The \termino{Eisenstein series of weight $k$ with respect to $\Lambda$} is
+    Let $k > 2$ be an even integer. The \termino{Eisenstein series of weight $k$ with respect to $\Lambda$}\index[en]{eisenstein series of weight k with respect to lambda@Eisenstein series of weight $k$ with respect to $\Lambda$}\index[zh]{guanyulambdadequankeisensteinjishu@关于 $\Lambda$ 的权 $k$ Eisenstein 级数} is
     \[
         G_k(\Lambda) = \sideset{}{'}\sum_{\omega \in \Lambda}\frac{1}{\omega^k}.
     \]
@@ -480,7 +456,7 @@ Let $\Lambda$ be a lattice.
     where the right-hand side is the Eisenstein series introduced in \Secref{Sec:MF_Eisenstein}.
 \end{remark}
 
-\begin{proposition}\label{Prop:MF_Weierstrass_properties}
+\begin{proposition}\label{Prop:MF_Weierstrass_properties}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_Weierstrass_properties:1}.}}\par\nobreak
     Let $\Lambda$ be a lattice.
     \begin{enumerate}[label=(\arabic*)]
         \item The series defining $\wp_\Lambda$ gives a meromorphic function on $\bbC$ with a double pole at every lattice point and no other poles.
@@ -671,12 +647,12 @@ Let $\Lambda$ be a lattice.
     The above construction gives the correspondence between complex tori and elliptic curves over $\bbC$.
 \end{remark}
 
-\begin{corollary}\label{Cor:MF_discriminant_nonzero}
+\begin{corollary}\label{Cor:MF_discriminant_nonzero}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_discriminant_nonzero:1}.}}\par\nobreak
     For every $z \in \calH$, $\Delta(z) \neq 0$.
 \end{corollary}
 
 \begin{proof}
-    For $\Lambda_z = \bbZ z \oplus \bbZ 1$, we have $\Delta(z) = \Delta(\Lambda_z) \neq 0$ by \propref{Prop:MF_Weierstrass_properties}(5).
+    For $\Lambda_z = \bbZ z \oplus \bbZ 1$, we have $\Delta(z) = \Delta(\Lambda_z) \neq 0$ by \phantomsection\label{Use:Prop:MF_Weierstrass_properties:1}\propref{Prop:MF_Weierstrass_properties}(5).
 \end{proof}
 
 \subsection{Modular Curves and Moduli Spaces}\label{Sec:MF_moduli_spaces}
@@ -705,7 +681,7 @@ Changing the oriented basis of $\Lambda$ changes $z$ by the action of $\SL_2(\bb
             S(N) := \{(E, P, Q) \mid E \text{ is an elliptic curve over } \bbC,\ E[N] = \langle P, Q\rangle,\ e_N(P, Q) = e^{2\pi i/N}\}/\!\sim.
         \]
         % The photograph's first marked-point arrow appears to read P' -> P'; the intended source point needs confirmation.
-        Here the equivalence relation is given by isomorphisms of the marked elliptic curves. Write $[E, P, Q]$ for the equivalence class of $(E, P, Q)$, where $e_N$ is the Weil pairing from \defref{Def:MF_Weil_pairing}.
+        Here the equivalence relation is given by isomorphisms of the marked elliptic curves. Write $[E, P, Q]$ for the equivalence class of $(E, P, Q)$, where $e_N$ is the \phantomsection\label{Use:Def:MF_Weil_pairing:1}\namelink{Def:MF_Weil_pairing}{Weil pairing}.
     \end{enumerate}
 \end{definition}
 
@@ -720,7 +696,7 @@ Changing the oriented basis of $\Lambda$ changes $z$ by the action of $\SL_2(\bb
 \end{remark}
 
 \begin{definition}[Modular Curve]\label{Def:MF_modular_curve}
-    Let $\Gamma$ be a congruence subgroup. The \termino{modular curve} associated with $\Gamma$ is
+    Let $\Gamma$ be a congruence subgroup. The \termino{modular curve}\index[en]{modular curve@modular curve}\index[zh]{moquxian@模曲线} associated with $\Gamma$ is
     \[
         Y(\Gamma) := \Gamma \backslash \calH = \{\Gamma z \mid z \in \calH\}.
     \]
@@ -805,15 +781,15 @@ Changing the oriented basis of $\Lambda$ changes $z$ by the action of $\SL_2(\bb
         \[
             m\Lambda_z = \Lambda_{z'}, \qquad m\left(\frac{1}{N} + \Lambda_z\right) = \frac{1}{N} + \Lambda_{z'}.
         \]
-        Comparing oriented bases gives $g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$ such that
+        Comparing oriented bases gives $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$ such that
         \[
-            \binom{mz}{m} = g\binom{z'}{1}.
+            \binom{mz}{m} = \gamma\binom{z'}{1}.
         \]
-        In particular, $m = cz' + d$ and $z = gz'$. The condition on the marked point gives
+        In particular, $m = cz' + d$ and $z = \gamma z'$. The condition on the marked point gives
         \[
             \frac{1}{N} + \Lambda_{z'} = \frac{cz' + d}{N} + \Lambda_{z'} \Longrightarrow c \equiv 0 \pmod N, \quad d \equiv 1 \pmod N.
         \]
-        Thus $g \in \Gamma_1(N)$ and $\Gamma_1(N)z = \Gamma_1(N)z'$. The two maps are inverse bijections.
+        Thus $\gamma \in \Gamma_1(N)$ and $\Gamma_1(N)z = \Gamma_1(N)z'$. The two maps are inverse bijections.
     \end{enumerate}
 
     For (1), choose a generator $Q$ of $C$ and apply (2) to obtain $[E, C] = [E_z, \langle 1/N + \Lambda_z\rangle]$. The verification of the bijection follows the same argument, replacing equality of marked points by equality of the cyclic subgroups they generate. If $\gamma \in \Gamma_0(N)$, then $c \equiv 0 \pmod N$ and $d \bmod N \in (\bbZ/N\bbZ)^\times$. Consequently,
@@ -835,7 +811,7 @@ Let $\Gamma$ be a congruence subgroup. We equip $Y(\Gamma) = \Gamma \backslash \
 \]
 Thus $U \subseteq Y(\Gamma)$ is open if and only if $\pi^{-1}(U)$ is open in $\calH$.
 
-\begin{remark}\label{Rem:MF_quotient_disjoint}
+\begin{remark}\label{Rem:MF_quotient_disjoint}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Rem:MF_quotient_disjoint:1}.}}\par\nobreak
     For $U_1, U_2 \subseteq \calH$,
     \[
         \begin{aligned}
@@ -846,7 +822,7 @@ Thus $U \subseteq Y(\Gamma)$ is open if and only if $\pi^{-1}(U)$ is open in $\c
     \]
 \end{remark}
 
-\begin{proposition}\label{Prop:MF_quotient_open}
+\begin{proposition}\label{Prop:MF_quotient_open}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_quotient_open:1}.}}\par\nobreak
     The quotient map $\pi : \calH \to Y(\Gamma)$ is open.
 \end{proposition}
 
@@ -858,14 +834,14 @@ Thus $U \subseteq Y(\Gamma)$ is open if and only if $\pi^{-1}(U)$ is open in $\c
     Each $\gamma$ acts by a homeomorphism on $\calH$, so each $\gamma V$ is open. Hence $\pi^{-1}(\pi(V))$ is open, and therefore $\pi(V)$ is open in $Y(\Gamma)$.
 \end{proof}
 
-\begin{proposition}\label{Prop:MF_orbit_neighbourhoods}
+\begin{proposition}\label{Prop:MF_orbit_neighbourhoods}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_orbit_neighbourhoods:1}, \pageref{Use:Prop:MF_orbit_neighbourhoods:3}, \pageref{Use:Prop:MF_orbit_neighbourhoods:2}.}}\par\nobreak
     For every $z_1, z_2 \in \calH$, there exist neighbourhoods $U_1 \ni z_1$ and $U_2 \ni z_2$ such that, for every $\gamma \in \SL_2(\bbZ)$,
     \[
         \gamma U_1 \cap U_2 \neq \varnothing \Longrightarrow \gamma z_1 = z_2.
     \]
 \end{proposition}
 
-\begin{lemma}\label{Lem:MF_fixed_bottom_row}
+\begin{lemma}\label{Lem:MF_fixed_bottom_row}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_fixed_bottom_row:1}.}}\par\nobreak
     Fix $c, d \in \bbZ$ and $\begin{pmatrix}\alpha & \beta\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$. Then
     \[
         \left\{\begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)\right\} = \left\{\begin{pmatrix}1 & k\\ 0 & 1\end{pmatrix}\begin{pmatrix}\alpha & \beta\\ c & d\end{pmatrix} \ \middle|\ k \in \bbZ\right\}.
@@ -889,7 +865,7 @@ Thus $U \subseteq Y(\Gamma)$ is open if and only if $\pi^{-1}(U)$ is open in $\c
     \]
 \end{proof}
 
-\begin{proof}[Proof of \propref{Prop:MF_orbit_neighbourhoods}]
+\begin{proof}[Proof of \phantomsection\label{Use:Prop:MF_orbit_neighbourhoods:1}\propref{Prop:MF_orbit_neighbourhoods}]
     \leavevmode
     \begin{enumerate}[label=\textit{Step~\arabic*.}]
         \item Choose open discs $U_1' \ni z_1$ and $U_2' \ni z_2$ whose closures are compact subsets of $\calH$. Put
@@ -906,7 +882,7 @@ Thus $U \subseteq Y(\Gamma)$ is open if and only if $\pi^{-1}(U)$ is open in $\c
             \Im(\gamma z) \le \min\left\{\frac{Y_1}{(cy_1)^2}, \frac{Y_1}{(c\Re(z) + d)^2}\right\}.
         \]
         The first bound is less than $y_2$ for all but finitely many $c \in \bbZ$. For each remaining $c$, the second bound is less than $y_2$ for all but finitely many $d \in \bbZ$, uniformly for $z \in U_1'$. Thus $\gamma U_1' \cap U_2'$ can be nonempty for only finitely many bottom rows $(c, d)$.
-        \item For each such bottom row, \lemref{Lem:MF_fixed_bottom_row} gives a fixed matrix $\gamma_0$ such that every matrix with that bottom row is $T^k\gamma_0$, where $T = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$ and $k \in \bbZ$. Hence
+        \item For each such bottom row, \phantomsection\label{Use:Lem:MF_fixed_bottom_row:1}\lemref{Lem:MF_fixed_bottom_row} gives a fixed matrix $\gamma_0$ such that every matrix with that bottom row is $T^k\gamma_0$, where $T = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$ and $k \in \bbZ$. Hence
         \[
             \gamma U_1' \cap U_2' = (\gamma_0 U_1' + k) \cap U_2'.
         \]
@@ -928,7 +904,7 @@ Thus $U \subseteq Y(\Gamma)$ is open if and only if $\pi^{-1}(U)$ is open in $\c
 \end{proposition}
 
 \begin{proof}
-    Let $x, y \in Y(\Gamma)$ with $x \neq y$. Choose $z_1, z_2 \in \calH$ with $\pi(z_1) = x$ and $\pi(z_2) = y$, and choose $U_1, U_2$ as in \propref{Prop:MF_orbit_neighbourhoods}. Since $x \neq y$, we have $\gamma z_1 \neq z_2$ for every $\gamma \in \Gamma$. Hence $\Gamma U_1 \cap U_2 = \varnothing$, so Remark~\ref{Rem:MF_quotient_disjoint} gives $\pi(U_1) \cap \pi(U_2) = \varnothing$. By \propref{Prop:MF_quotient_open}, the sets $\pi(U_1)$ and $\pi(U_2)$ are neighbourhoods of $x$ and $y$, respectively.
+    Let $x, y \in Y(\Gamma)$ with $x \neq y$. Choose $z_1, z_2 \in \calH$ with $\pi(z_1) = x$ and $\pi(z_2) = y$, and choose $U_1, U_2$ as in \propref{Prop:MF_orbit_neighbourhoods}. Since $x \neq y$, we have $\gamma z_1 \neq z_2$ for every $\gamma \in \Gamma$. Hence $\Gamma U_1 \cap U_2 = \varnothing$, so Remark~\phantomsection\label{Use:Rem:MF_quotient_disjoint:1}\ref{Rem:MF_quotient_disjoint} gives $\pi(U_1) \cap \pi(U_2) = \varnothing$. By \phantomsection\label{Use:Prop:MF_quotient_open:1}\propref{Prop:MF_quotient_open}, the sets $\pi(U_1)$ and $\pi(U_2)$ are neighbourhoods of $x$ and $y$, respectively.
 \end{proof}
 
 \subsection{Modular Curves as Riemann Surfaces}\label{Sec:MF_modular_curve_charts}
@@ -937,16 +913,16 @@ Let $\Gamma$ be a congruence subgroup and $\pi : \calH \to Y(\Gamma)$ the quotie
 \[
     \Gamma_z := \{\gamma \in \Gamma \mid \gamma z = z\},
 \]
-the \termino{stabilizer} of $z$.
+the \termino{stabilizer}\index[en]{stabilizer@stabilizer}\index[zh]{wendingzi@稳定子} of $z$.
 
-Suppose first that $\Gamma_z = \Gamma \cap \{\pm\Id\}$. Apply \propref{Prop:MF_orbit_neighbourhoods} with $z_1 = z_2 = z$ and put $U = U_1 \cap U_2$. Then
+Suppose first that $\Gamma_z = \Gamma \cap \{\pm\Id\}$. Apply \phantomsection\label{Use:Prop:MF_orbit_neighbourhoods:2}\propref{Prop:MF_orbit_neighbourhoods} with $z_1 = z_2 = z$ and put $U = U_1 \cap U_2$. Then
 \[
     \gamma U \cap U \neq \varnothing \Longrightarrow \gamma z = z \Longrightarrow \gamma \in \Gamma \cap \{\pm\Id\}.
 \]
 The restriction $\pi|_U : U \to \pi(U)$ is a homeomorphism. Indeed, if $z_1, z_2 \in U$ satisfy $\pi(z_1) = \pi(z_2)$, there exists $\gamma \in \Gamma$ with $\gamma z_1 = z_2$. Thus $\gamma U \cap U \neq \varnothing$, so $\gamma \in \{\pm\Id\}$ and $z_1 = z_2$. Since $\pi$ is continuous and open, its restriction is a homeomorphism.
 
 \begin{definition}[Elliptic Point]\label{Def:MF_elliptic_point}
-    A point $z \in \calH$ is \termino{elliptic} with respect to $\Gamma$ if $\Gamma_z \neq \Gamma \cap \{\pm\Id\}$. Its image $\pi(z) \in Y(\Gamma)$ is also called an elliptic point.
+    A point $z \in \calH$ is \termino{elliptic}\index[en]{elliptic@elliptic}\index[zh]{tuoyuandian@椭圆点} with respect to $\Gamma$ if $\Gamma_z \neq \Gamma \cap \{\pm\Id\}$. Its image $\pi(z) \in Y(\Gamma)$ is also called an elliptic point.
 \end{definition}
 
 \begin{example}
@@ -956,14 +932,14 @@ The restriction $\pi|_U : U \to \pi(U)$ is a homeomorphism. Indeed, if $z_1, z_2
     \]
 \end{example}
 
-\begin{proposition}\label{Prop:MF_elliptic_stabilizer}
+\begin{proposition}\label{Prop:MF_elliptic_stabilizer}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_elliptic_stabilizer:1}.}}\par\nobreak
     If $z \in \calH$ is elliptic, then $\Gamma_z$ is a finite cyclic group.
 \end{proposition}
 
 % The proof of Prop:MF_elliptic_stabilizer is completed below using the fundamental domain of SL_2(Z).
 
-\begin{definition}[Period]\label{Def:MF_elliptic_period}
-    The \termino{period} of $z \in \calH$ with respect to $\Gamma$ is
+\begin{definition}[Period]\label{Def:MF_elliptic_period}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_elliptic_period:1}.}}\par\nobreak
+    The \termino{period}\index[en]{period@period}\index[zh]{zhouqi@周期} of $z \in \calH$ with respect to $\Gamma$ is
     \[
         h_z(\Gamma) := \left|\Gamma_z/(\Gamma_z \cap \{\pm\Id\})\right| = \begin{cases}|\Gamma_z|/2, & -\Id \in \Gamma,\\ |\Gamma_z|, & -\Id \notin \Gamma.\end{cases}
     \]
@@ -977,16 +953,16 @@ The restriction $\pi|_U : U \to \pi(U)$ is a homeomorphism. Indeed, if $z_1, z_2
     \]
     Indeed, conjugation gives an isomorphism
     \[
-        \Gamma_z \longrightarrow (\gamma\Gamma\gamma^{-1})_{\gamma z}, \quad g \longmapsto \gamma g\gamma^{-1}.
+        \Gamma_z \longrightarrow (\gamma\Gamma\gamma^{-1})_{\gamma z}, \quad \gamma' \longmapsto \gamma\gamma'\gamma^{-1}.
     \]
     Since $\{\pm\Id\}$ is the centre of $\SL_2(\bbZ)$, we have $-\Id \in \Gamma$ if and only if $-\Id \in \gamma\Gamma\gamma^{-1}$. In particular, $h_z(\Gamma)$ depends only on the orbit $\Gamma z$, so it is well-defined for $\pi(z) \in Y(\Gamma)$.
 \end{remark}
 
 \begin{remark}
-    If $\gamma \in \Gamma_z$, then $\gamma\overline z = \overline z$, viewing $\gamma$ as a fractional linear transformation on the extended complex plane.
+    If $\gamma \in \Gamma_z$, then $\gamma\overline z = \overline z$, viewing $\gamma$ as a \phantomsection\label{Use:Sec:MF_action:1}\namelink{Sec:MF_action}{Möbius transformation} on the extended complex plane.
 \end{remark}
 
-\begin{corollary}\label{Cor:MF_isolated_elliptic_points}
+\begin{corollary}\label{Cor:MF_isolated_elliptic_points}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_isolated_elliptic_points:1}.}}\par\nobreak
     For every $z \in \calH$, there exists a neighbourhood $U \ni z$ such that
     \[
         \gamma U \cap U \neq \varnothing \Longrightarrow \gamma \in \Gamma_z \qquad (\gamma \in \Gamma),
@@ -995,7 +971,7 @@ The restriction $\pi|_U : U \to \pi(U)$ is a homeomorphism. Indeed, if $z_1, z_2
 \end{corollary}
 
 \begin{proof}
-    Apply \propref{Prop:MF_orbit_neighbourhoods} with $z_1 = z_2 = z$ and put $U = U_1 \cap U_2$. The implication follows immediately. Suppose $z' \in U$, $z' \neq z$, and both $z$ and $z'$ are elliptic. For $\gamma \in \Gamma_{z'}$, the equality $\gamma z' = z'$ implies $\gamma U \cap U \neq \varnothing$, and hence $\gamma \in \Gamma_z$.
+    Apply \phantomsection\label{Use:Prop:MF_orbit_neighbourhoods:3}\propref{Prop:MF_orbit_neighbourhoods} with $z_1 = z_2 = z$ and put $U = U_1 \cap U_2$. The implication follows immediately. Suppose $z' \in U$, $z' \neq z$, and both $z$ and $z'$ are elliptic. For $\gamma \in \Gamma_{z'}$, the equality $\gamma z' = z'$ implies $\gamma U \cap U \neq \varnothing$, and hence $\gamma \in \Gamma_z$.
     % Source gap: the board assumes both z and z' are elliptic; the corollary also covers nonelliptic z. It also needs a choice of gamma outside {+/-Id}, rather than an arbitrary stabilizer element.
     Write $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix}$. Since $\gamma z = z$ and $\gamma z' = z'$, the polynomial
     \[
@@ -1017,7 +993,7 @@ which is finite cyclic of order $h_z$. Every element fixes both $0$ and $\infty$
     w \longmapsto \alpha w, \qquad \alpha = e^{2\pi i k/h_z}, \quad k \in \bbZ.
 \]
 
-Let $U \ni z$ be a neighbourhood as in \corref{Cor:MF_isolated_elliptic_points}. Define
+Let $U \ni z$ be a neighbourhood as in \phantomsection\label{Use:Cor:MF_isolated_elliptic_points:1}\corref{Cor:MF_isolated_elliptic_points}. Define
 \[
     \psi := \rho_{h_z} \circ \delta_z : U \longrightarrow \bbC, \qquad \rho_{h_z}(w) = w^{h_z}.
 \]
@@ -1111,7 +1087,7 @@ The two endpoints of the circular boundary are $\rho$ and $\rho + 1 = -\overline
     \end{tikzpicture}
 \end{center}
 
-\begin{proposition}\label{Prop:MF_standard_fundamental_domain}
+\begin{proposition}\label{Prop:MF_standard_fundamental_domain}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_standard_fundamental_domain:1}.}}\par\nobreak
     \leavevmode
     \begin{enumerate}
         \item The restriction $\pi : \calD \to Y$ is surjective.
@@ -1173,7 +1149,7 @@ The two endpoints of the circular boundary are $\rho$ and $\rho + 1 = -\overline
 \end{corollary}
 
 \begin{proof}
-    For every $z \in \calH$, we have $\Gamma_z \subseteq \SL_2(\bbZ)_z$. By \propref{Prop:MF_standard_fundamental_domain}, the latter is finite cyclic, and hence so is $\Gamma_z$. This also proves \propref{Prop:MF_elliptic_stabilizer}.
+    For every $z \in \calH$, we have $\Gamma_z \subseteq \SL_2(\bbZ)_z$. By \phantomsection\label{Use:Prop:MF_standard_fundamental_domain:1}\propref{Prop:MF_standard_fundamental_domain}, the latter is finite cyclic, and hence so is $\Gamma_z$. This also proves \phantomsection\label{Use:Prop:MF_elliptic_stabilizer:1}\propref{Prop:MF_elliptic_stabilizer}.
 
     Write $\SL_2(\bbZ) = \bigcup_{j=1}^r\Gamma\delta_j$, where $r = [\SL_2(\bbZ) : \Gamma] < \infty$. Every point elliptic for $\Gamma$ is elliptic for $\SL_2(\bbZ)$, so its $\Gamma$-orbit is among
     \[
@@ -1190,7 +1166,7 @@ Let $\calH^* := \calH \cup \bbQ \cup \{\infty\}$. Recall that $\SL_2(\bbZ)$ acts
 \]
 
 \begin{definition}[Compact Modular Curve]\label{Def:MF_compact_modular_curve}
-    The \termino{compact modular curve} associated with a congruence subgroup $\Gamma$ is
+    The \termino{compact modular curve}\index[en]{compact modular curve@compact modular curve}\index[zh]{jinmoquxian@紧模曲线} associated with a congruence subgroup $\Gamma$ is
     \[
         X(\Gamma) := \Gamma \backslash \calH^* = Y(\Gamma) \cup \bigl(\Gamma \backslash (\bbQ \cup \{\infty\})\bigr).
     \]
@@ -1211,6 +1187,95 @@ Equip $\calH^*$ with the topology generated by the open subsets of $\calH$ and t
 \]
 Every $\gamma \in \SL_2(\bbZ)$ acts on $\calH^*$ by a homeomorphism. We equip $X(\Gamma)$ with the quotient topology for the natural projection $\pi^* : \calH^* \to X(\Gamma)$.
 
+\begin{proposition}\label{Prop:MF_compact_curve_topology}
+    The topological space $X(\Gamma)$ is Hausdorff, connected and compact.
+\end{proposition}
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item We first prove that $X(\Gamma)$ is Hausdorff. The quotient map $\pi^*$ is open, since for every open $V \subseteq \calH^*$,
+        \[
+            (\pi^*)^{-1}(\pi^*(V)) = \bigcup_{\gamma \in \Gamma}\gamma V
+        \]
+        is open. Two distinct points in $Y(\Gamma)$ can be separated by the preceding Hausdorff argument.
+
+        Suppose $x_1$ is a cusp and $x_2 \in Y(\Gamma)$. Write $x_1 = \pi^*(\delta\infty)$ with $\delta \in \SL_2(\bbZ)$, and $x_2 = \pi(z)$ with $z \in \calH$. Choose an open disc $U \ni z$ whose closure is compact in $\calH$. For $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$ and $w \in \calH$,
+        \[
+            \Im(\gamma w) = \frac{\Im(w)}{|cw + d|^2} \le \max\left\{\Im(w), \frac{1}{\Im(w)}\right\}.
+        \]
+        Indeed, if $c = 0$ then $d = \pm 1$, while if $c \neq 0$ then $|cw + d|^2 \ge c^2\Im(w)^2 \ge \Im(w)^2$. Hence there exists $M > 0$ such that
+        \[
+            \SL_2(\bbZ)\overline U \cap \mathcal{N}_M = \varnothing.
+        \]
+        Put $V = \delta(\mathcal{N}_M \cup \{\infty\})$. The open sets $\pi^*(V)$ and $\pi(U)$ contain $x_1$ and $x_2$ and are disjoint. Otherwise $\gamma\delta\tau_1 = \tau_2$ for some $\gamma \in \Gamma$, $\tau_1 \in \mathcal{N}_M \cup \{\infty\}$ and $\tau_2 \in U$. Since $\tau_2 \in \calH$, also $\tau_1 \in \calH$, and $\tau_1 = \delta^{-1}\gamma^{-1}\tau_2 \in \mathcal{N}_M$, a contradiction. The case of two distinct cusps is left as an exercise.
+        \item To prove connectedness, suppose $\calH^* = U \cup V$ is a disjoint union of open sets. Since $\calH$ is connected, it lies in one of them, say $U$. Then $V \subseteq \bbQ \cup \{\infty\}$. Every neighbourhood of a cusp meets $\calH$, so $V = \varnothing$. Thus $\calH^*$ is connected, and its continuous image $X(\Gamma)$ is connected.
+        \item Put $\calD^* = \calD \cup \{\infty\}$. The compactness of $\calD^*$ is left as an exercise. Since $\calH^* = \SL_2(\bbZ)\calD^*$ and $[\SL_2(\bbZ) : \Gamma] < \infty$, choose $\delta_1, \ldots, \delta_r$ with
+        \[
+            \SL_2(\bbZ) = \bigcup_{j=1}^r\Gamma\delta_j, \qquad \calH^* = \bigcup_{j=1}^r\Gamma\delta_j\calD^*.
+        \]
+        Each $\delta_j$ acts by a homeomorphism, so $\bigcup_{j=1}^r\delta_j\calD^*$ is compact and maps onto $X(\Gamma)$. Thus $X(\Gamma)$ is compact.
+    \end{enumerate}
+\end{proof}
+
+We next construct charts at the cusps, compatible with the charts of $Y(\Gamma)$. Let $\alpha \in \bbQ \cup \{\infty\}$ and choose $\delta = \delta_\alpha \in \SL_2(\bbZ)$ with $\delta\alpha = \infty$. The group
+\[
+    H_\alpha := \bigl(\delta\{\pm\Id\}\Gamma\delta^{-1}\bigr)_\infty
+\]
+is a subgroup of $\SL_2(\bbZ)_\infty$. If $\Gamma(N) \subseteq \Gamma$, normality of $\Gamma(N)$ in $\SL_2(\bbZ)$ gives
+\[
+    T^N = \begin{pmatrix}1 & N\\ 0 & 1\end{pmatrix} \in \Gamma(N) \subseteq \delta\Gamma\delta^{-1}.
+\]
+Consequently $H_\alpha$ has finite index in $\SL_2(\bbZ)_\infty$.
+
+\begin{definition}[Width of a Cusp]\label{Def:MF_cusp_width}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_cusp_width:1}.}}\par\nobreak
+    The \termino{width of the cusp}\index[zh]{jiandiankuandu@尖点宽度}\index[en]{cusp width@cusp width} $\alpha$ with respect to $\Gamma$ is
+    \[
+        h_\alpha(\Gamma) := [\SL_2(\bbZ)_\infty : H_\alpha] = \left[\SL_2(\bbZ)_\infty : \bigl(\delta\{\pm\Id\}\Gamma\delta^{-1}\bigr)_\infty\right].
+    \]
+    Write $h_\alpha = h_\alpha(\Gamma)$ when $\Gamma$ is clear from the context.
+\end{definition}
+
+\begin{remark}
+    Conjugation by $\delta$ identifies $\SL_2(\bbZ)_\alpha$ with $\SL_2(\bbZ)_\infty$, so
+    \[
+        h_\alpha(\Gamma) = [\SL_2(\bbZ)_\alpha : \{\pm\Id\}\Gamma_\alpha].
+    \]
+    In particular, the width is independent of the choice of $\delta$. For every $\gamma \in \SL_2(\bbZ)$,
+    \[
+        h_{\gamma\alpha}(\gamma\Gamma \gamma^{-1}) = h_\alpha(\Gamma).
+    \]
+    Thus the width is well-defined for a cusp $\Gamma\alpha \in X(\Gamma)$. Moreover,
+    \[
+        H_\alpha = \left\{\pm\begin{pmatrix}1 & mh_\alpha\\ 0 & 1\end{pmatrix} \ \middle|\ m \in \bbZ\right\}.
+    \]
+\end{remark}
+
+Put $U = \delta^{-1}(\mathcal{N}_2 \cup \{\infty\})$. Define
+\[
+    \rho_\alpha(w) = e^{2\pi iw/h_\alpha} \quad (w \in \mathcal{N}_2), \qquad \rho_\alpha(\infty) = 0,
+\]
+and
+\[
+    \psi = \rho_\alpha \circ \delta : U \longrightarrow \bbC.
+\]
+For $\tau_1, \tau_2 \in U$, equality $\pi^*(\tau_1) = \pi^*(\tau_2)$ means that $\tau_1 = \gamma\tau_2$ for some $\gamma \in \Gamma$, or equivalently
+\[
+    \delta\tau_1 = (\delta\gamma\delta^{-1})(\delta\tau_2).
+\]
+If both points are in $\calH$, the fact that their transforms lie in $\mathcal{N}_2$ forces $\delta\gamma\delta^{-1}$ to act by translation. Indeed, a matrix with $c \neq 0$ sends a point $w \in \mathcal{N}_2$ to a point with imaginary part at most $1/\Im(w) < 1/2$. Thus the transformed matrix lies in $(\delta\Gamma\delta^{-1})_\infty$. It follows that
+\[
+    \begin{aligned}
+        \pi^*(\tau_1) = \pi^*(\tau_2) &\Longleftrightarrow \delta\tau_1 = \delta\tau_2 + mh_\alpha \text{ for some } m \in \bbZ\\
+        &\Longleftrightarrow \psi(\tau_1) = \psi(\tau_2),
+    \end{aligned}
+\]
+with the cusp itself treated separately by $\psi(\alpha) = 0$. Hence $\psi$ descends to a homeomorphism
+\[
+    \varphi : \pi^*(U) \longrightarrow \{q \in \bbC \mid |q| < e^{-4\pi/h_\alpha}\}, \qquad \varphi \circ \pi^*|_U = \psi.
+\]
+This is the chart at the cusp $\Gamma\alpha$.
+
 \begin{remarkstar}
-    In the next lecture, we will prove that $X(\Gamma)$ is Hausdorff, connected and compact.
+    The compatibility of the cusp charts with each other and with the charts on $Y(\Gamma)$ is referred to the textbook in the lecture. With these charts, $X(\Gamma)$ is a compact Riemann surface.
 \end{remarkstar}

@@ -59,11 +59,11 @@
 	asymmetric,
     a4paper
 ]{geometry}
+\RequirePackage[noautomatic]{imakeidx}
 \RequirePackage{hyperref}
 \RequirePackage{cleveref}
 \RequirePackage{enumitem}
 \RequirePackage{appendix}
-\RequirePackage{makeidx}
 \RequirePackage{graphicx}
 \RequirePackage{fontspec}
 \hypersetup{
@@ -73,6 +73,16 @@
     urlcolor = cyan
 }
 \RequirePackage{mymath}
+
+% ------------------------------
+% Terminology indexes
+% ------------------------------
+% Process en.idx and zh.idx with MakeIndex explicitly; no automatic shell calls.
+\makeindex[name=en, title={English Index}, columns=2, intoc]
+\makeindex[name=zh, title={中文索引}, columns=2, intoc]
+% English entry: \index[en]{partial order}
+% Chinese entry: \index[zh]{pianxu@偏序} (unaccented full pinyin sort key).
+% Print in the main document with \printindex[en] and \printindex[zh].
 
 % ------------------------------
 % Custom commands
@@ -255,6 +265,8 @@
 \AtEndEnvironment{thmdef}{\theoremendmark}
 
 % Reference commands
+\definecolor{namelinkcolor}{HTML}{166B78}
+\newcommand{\namelink}[2]{\hyperref[#1]{\textcolor{namelinkcolor}{\underline{#2}}}}
 \newcommand{\thmref}[1]{\hyperref[#1]{Theorem~\ref{#1}}}
 \newcommand{\propref}[1]{\hyperref[#1]{Proposition~\ref{#1}}}
 \newcommand{\lemref}[1]{\hyperref[#1]{Lemma~\ref{#1}}}

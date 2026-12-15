@@ -1,0 +1,712 @@
+\section{Modular Curves and Modular Forms}\label{Sec:MF_curves_and_forms}
+
+\subsection{Genus}\label{Sec:MF_genus}
+
+\begin{theorem}\label{Thm:MF_surface_classification}
+    Every compact Riemann surface is homeomorphic to a closed orientable surface with $g$ handles, for a uniquely determined integer $g \ge 0$.
+\end{theorem}
+
+\begin{remark}
+    Local complex coordinates identify a Riemann surface with an oriented real manifold of dimension $2$, so the theorem follows from the classification of compact orientable surfaces.
+\end{remark}
+
+\begin{definition}[Genus]\label{Def:MF_genus}
+    The integer $g$ in \thmref{Thm:MF_surface_classification} is the \termino{genus}\index[zh]{kuige@亏格}\index[en]{genus@genus} of the compact Riemann surface.
+\end{definition}
+
+\begin{example}
+    The Riemann sphere $\widehat{\bbC}$ has genus $0$, and a complex torus $\bbC/\Lambda$ has genus $1$.
+\end{example}
+
+\begin{definition}[Triangulation]\label{Def:MF_triangulation}
+    A \termino{triangulation}\index[zh]{sanjiaopoufen@三角剖分}\index[en]{triangulation@triangulation} of a compact Riemann surface $X$ is a finite collection $\calT = \{T_1, \ldots, T_m\}$ of closed subsets of $X$ such that:
+    \begin{enumerate}
+        \item Each $T_i$ is homeomorphic to the closed unit triangle in $\bbR^2$.
+        \item $\bigcup_{i=1}^m T_i = X$.
+        \item Distinct triangles meet along edges.
+        % Source omission: the board writes T_i intersection T_j = edges. A full triangulation definition must also specify empty and vertex intersections and the compatibility of the face parametrizations.
+    \end{enumerate}
+    Each $T_i$ is a face of $\calT$; the images of the triangle edges and vertices are the edges and vertices of $\calT$.
+\end{definition}
+
+\begin{proposition}\label{Prop:MF_triangulation_exists}
+    Every compact Riemann surface admits a triangulation.
+\end{proposition}
+
+\begin{remarkstar}
+    The lecture indicates a proof using a nonconstant map $f : X \to \widehat{\bbC}$ and lifting a triangulation of $\widehat{\bbC}$ to $X$.
+\end{remarkstar}
+
+\begin{definition}[Euler Characteristic]\label{Def:MF_Euler_characteristic}
+    Let $\calT$ be a triangulation of a compact Riemann surface $X$. Its \termino{Euler characteristic}\index[zh]{eulershixingshu@Euler 示性数}\index[en]{euler characteristic@Euler characteristic} is
+    \[
+        \chi_X := \#\{\text{vertices of } \calT\} - \#\{\text{edges of } \calT\} + \#\{\text{faces of } \calT\}.
+    \]
+\end{definition}
+
+\begin{proposition}[Euler Characteristic Formula]\label{Prop:MF_Euler_formula}
+    If $X$ has genus $g$, then $\chi_X = 2 - 2g$.
+\end{proposition}
+
+\begin{proposition}[Riemann--Hurwitz]\label{Prop:MF_Riemann_Hurwitz}
+    Let $f : X \to Y$ be a nonconstant holomorphic map of compact Riemann surfaces. Then
+    \[
+        \chi_X = \deg(f)\chi_Y - \sum_{x \in X}(e_x - 1),
+    \]
+    where $e_x$ is the ramification index of $f$ at $x$.
+\end{proposition}
+
+\begin{corollary}
+    With the notation above,
+    \[
+        2 - 2g_X = \deg(f)(2 - 2g_Y) - \sum_{x \in X}(e_x - 1).
+    \]
+\end{corollary}
+
+\begin{example}
+    Let $\Gamma_1 \subseteq \Gamma_2$ be congruence subgroups. The natural map
+    \[
+        f : X(\Gamma_1) \longrightarrow X(\Gamma_2), \qquad \Gamma_1\tau \longmapsto \Gamma_2\tau,
+    \]
+    is nonconstant and holomorphic, of degree
+    \[
+        \deg(f) = \begin{cases}[\Gamma_2 : \Gamma_1]/2, & -\Id \in \Gamma_2,\ -\Id \notin \Gamma_1,\\ [\Gamma_2 : \Gamma_1], & \text{otherwise}.\end{cases}
+    \]
+\end{example}
+
+\begin{proposition}\label{Prop:MF_X1_genus_zero}
+    The genus of $X(1)$ is $0$.
+\end{proposition}
+
+\begin{remarkstar}
+    The calculation for the preceding proposition is deferred to the next lecture. To compute the genus of $X(\Gamma)$, we will apply Riemann--Hurwitz to $X(\Gamma) \to X(1)$: the degree is given above, and the ramification indices remain to be computed.
+\end{remarkstar}
+
+\begin{proof}
+    By \phantomsection\label{Use:Cor:MF_discriminant_nonzero:1}\corref{Cor:MF_discriminant_nonzero}, $j$ is holomorphic on $\calH$. Its only pole on $X(1)$ is the unique cusp, where it has order $1$ as a pole. Thus the map
+    \[
+        j : X(1) \longrightarrow \widehat{\bbC}
+    \]
+    has degree $1$. For every $c \in \bbC$, the function $j - c$ therefore has exactly one zero, of multiplicity $1$. Hence $j$ is a biholomorphism and $\bbC(X(1)) = \bbC(j)$. In particular, $X(1)$ has genus $0$.
+\end{proof}
+
+\begin{example}[A Value of the Modular Invariant]
+    The isomorphism class of $E_z = \bbC/(\bbZ + \bbZ z)$ is determined by $j(z)$. For a nonsingular cubic $E : y^2 = 4x^3 - a_4 x - a_6$, this invariant is $j(E) = 1728a_4^3/(a_4^3 - 27a_6^2)$. For $E_z$ the discriminant of the cubic is $(2\pi)^{12}\Delta_{\mathrm{norm}}(z)$.
+
+    Suppose $K$ is imaginary quadratic and $\calO_K = \bbZ + \bbZ\tau$ with $\tau \in \calH$. The theory of complex multiplication gives that $j(\tau)$ is an algebraic integer and $K(j(\tau))$ is the Hilbert class field of $K$. This is an instance of \termino{Kronecker's Jugendtraum}\index[zh]{Kroneckerdeqingchunmeng@Kronecker 的青春梦}\index[en]{kronecker jugendtraum@Kronecker's Jugendtraum}. Over $\bbQ$, the Kronecker--Weber theorem gives the analogous description of the maximal abelian extension by the values of $e^{2\pi iz}$ at rational points.
+
+    Take $K = \bbQ(\sqrt{-163})$ and $\tau = (1 + i\sqrt{163})/2$. Since $K$ has class number $1$ and $q = -e^{-\pi\sqrt{163}}$ is real, $j(\tau) \in K \cap \bbR = \bbQ$, hence $j(\tau) \in \bbZ$. Using the known value $j(\tau) = -640320^3$, we get
+    \[
+        -640320^3 = -e^{\pi\sqrt{163}} + 744 - 196884e^{-\pi\sqrt{163}} + \cdots.
+    \]
+    This explains why $e^{\pi\sqrt{163}}$ is so close to the integer $640320^3 + 744$.
+\end{example}
+
+\begin{proposition}[Ramification of the Natural Projection]\label{Prop:MF_projection_ramification}
+    Let $\Gamma_1 \subseteq \Gamma_2$ be congruence subgroups, let $\pi_j : \calH^* \to X(\Gamma_j)$ be the quotient maps, and let $f : X(\Gamma_1) \to X(\Gamma_2)$ be the natural projection.
+    \begin{enumerate}[label=(\arabic*)]
+        \item For $z \in \calH$, put $h_j = h_z(\Gamma_j)$. Then
+        \[
+            e_{\pi_1(z)} = \frac{h_2}{h_1} = [\{\pm\Id\}\Gamma_{2,z} : \{\pm\Id\}\Gamma_{1,z}].
+        \]
+        This index is $h_2$ if $z$ is elliptic for $\Gamma_2$ and is not elliptic for $\Gamma_1$, and is $1$ otherwise.
+        \item For $\alpha \in \bbQ \cup \{\infty\}$, put $h_j = h_\alpha(\Gamma_j)$. Then
+        \[
+            e_{\pi_1(\alpha)} = \frac{h_1}{h_2} = [\{\pm\Id\}\Gamma_{2,\alpha} : \{\pm\Id\}\Gamma_{1,\alpha}].
+        \]
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Choose a neighbourhood $U$ of $z$ small enough for the quotient charts for both groups. In the coordinate $w = \delta_z(\tau)$, the chart on $X(\Gamma_j)$ sends $\pi_j(\tau)$ to $w^{h_j}$. By \defref{Def:MF_elliptic_period}, $h_j = \#(\{\pm\Id\}\Gamma_{j,z})/2$. Hence $h_1 \mid h_2$, and the local expression of $f$ is
+        \[
+            q \longmapsto q^{h_2/h_1}.
+        \]
+        This gives the stated ramification index. Since $h_2 \in \{1, 2, 3\}$, either $h_1 = 1$ or $h_1 = h_2$.
+        \item Choose $\delta \in \SL_2(\bbZ)$ such that $\delta\alpha = \infty$. In the cusp charts, the coordinates of $\pi_j(\tau)$ are $q_j = e^{2\pi i\delta\tau/h_j}$. By \defref{Def:MF_cusp_width} and multiplicativity of indices, $h_2 \mid h_1$. Since $q_2 = q_1^{h_1/h_2}$, the local expression of $f$ is
+        \[
+            q \longmapsto q^{h_1/h_2},
+        \]
+        giving the stated ramification index at the cusp.
+    \end{enumerate}
+\end{proof}
+
+\begin{theorem}[Genus Formula]\label{Thm:MF_genus_formula}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Thm:MF_genus_formula:1}.}}\par\nobreak
+    Let $\Gamma$ be a congruence subgroup and let $f : X(\Gamma) \to X(1)$ be the natural projection. Let $\varepsilon_2$ and $\varepsilon_3$ denote the numbers of elliptic points of periods $2$ and $3$ on $X(\Gamma)$, respectively, and let $\varepsilon_\infty$ denote the number of cusps. Then
+    \[
+        g_{X(\Gamma)} = 1 + \frac{\deg(f)}{12} - \frac{\varepsilon_2}{4} - \frac{\varepsilon_3}{3} - \frac{\varepsilon_\infty}{2}.
+    \]
+    In particular,
+    \[
+        2g_{X(\Gamma)} - 2 + \frac{\varepsilon_2}{2} + \frac{2\varepsilon_3}{3} + \varepsilon_\infty > 0.
+    \]
+\end{theorem}
+
+\begin{proof}
+    Put $y_2 = \SL_2(\bbZ)i$, $y_3 = \SL_2(\bbZ)\rho$ and $y_\infty = \SL_2(\bbZ)\infty$. By \propref{Prop:MF_standard_fundamental_domain} and \propref{Prop:MF_projection_ramification}, the ramification sum is supported over these three points.
+
+    For $h \in \{2, 3\}$, the $\varepsilon_h$ elliptic points over $y_h$ have ramification index $1$, and the remaining points over $y_h$ have index $h$. Thus
+    \[
+        \begin{aligned}
+            \deg(f) &= h\bigl(\#f^{-1}(y_h) - \varepsilon_h\bigr) + \varepsilon_h,\\
+            \sum_{x \in f^{-1}(y_h)}(e_x - 1) &= (h - 1)\bigl(\#f^{-1}(y_h) - \varepsilon_h\bigr) = \frac{h - 1}{h}\bigl(\deg(f) - \varepsilon_h\bigr).
+        \end{aligned}
+    \]
+    The fibre over $y_\infty$ consists of the $\varepsilon_\infty$ cusps, so
+    \[
+        \sum_{x \in f^{-1}(y_\infty)}(e_x - 1) = \deg(f) - \varepsilon_\infty.
+    \]
+    By \namelink{Prop:MF_Riemann_Hurwitz}{Riemann--Hurwitz} and \propref{Prop:MF_X1_genus_zero},
+    \[
+        \begin{aligned}
+            2g_{X(\Gamma)} - 2
+            &= -2\deg(f) + \frac{\deg(f) - \varepsilon_2}{2} + \frac{2(\deg(f) - \varepsilon_3)}{3} + \deg(f) - \varepsilon_\infty\\
+            &= \frac{\deg(f)}{6} - \frac{\varepsilon_2}{2} - \frac{2\varepsilon_3}{3} - \varepsilon_\infty.
+        \end{aligned}
+    \]
+    The formula follows, and the inequality follows from $\deg(f) > 0$.
+\end{proof}
+
+\subsection{Meromorphic Differentials}\label{Sec:MF_meromorphic_differentials}
+
+\begin{definition}
+    Let $U \subseteq \bbC$ be open and let $m \in \bbN$. A \termino{meromorphic differential of degree $m$}\index[zh]{yawuweifen@亚纯微分}\index[en]{meromorphic differential@meromorphic differential} on $U$ is an expression $f(z)(\dd z)^m$, where $f$ is meromorphic on $U$. Write $\Omega^{\otimes m}(U)$ for the $\bbC$-vector space of these differentials, with operations on the coefficients given by
+    \[
+        \lambda\bigl(f(z)(\dd z)^m\bigr) + g(z)(\dd z)^m = (\lambda f + g)(z)(\dd z)^m.
+    \]
+    The graded ring $\Omega(U) \defeq \bigoplus_{m \in \bbN}\Omega^{\otimes m}(U)$ has multiplication given by
+    \[
+        \bigl(f(z)(\dd z)^m\bigr)\bigl(g(z)(\dd z)^n\bigr) = (fg)(z)(\dd z)^{m + n}.
+    \]
+\end{definition}
+
+\begin{definition}
+    Let $\varphi : U \to V$ be a holomorphic map between open subsets of $\bbC$, nonconstant on each connected component of $U$. Its \termino{pullback}\index[zh]{lahui@拉回}\index[en]{pullback@pullback} is the map
+    \[
+        \begin{aligned}
+            \varphi^* : \Omega^{\otimes m}(V) &\longrightarrow \Omega^{\otimes m}(U),\\
+            f(w)(\dd w)^m &\longmapsto f(\varphi(z))\bigl(\varphi'(z)\bigr)^m(\dd z)^m.
+        \end{aligned}
+    \]
+\end{definition}
+
+\begin{remark}
+    \leavevmode
+    \begin{itemize}
+        \item The pullback $\varphi^*$ is linear.
+        \item For composable maps $\varphi$ and $\psi$, $(\psi \circ \varphi)^* = \varphi^* \circ \psi^*$.
+        \item If $\iota : U \hookrightarrow V$ is the inclusion, then $\iota^*(\omega) = \omega|_U$.
+        \item If $\varphi$ is biholomorphic, then $(\varphi^*)^{-1} = (\varphi^{-1})^*$.
+        \item If $\varphi$ is surjective, then $\varphi^*$ is injective.
+    \end{itemize}
+\end{remark}
+
+\begin{definition}
+    Let $X$ be a Riemann surface with atlas $\{(U_i, \varphi_i)\}_{i \in I}$, where $\varphi_i : U_i \to V_i$. Write $\varphi_{ji} = \varphi_j \circ \varphi_i^{-1}$ on $\varphi_i(U_i \cap U_j)$. The space $\Omega^{\otimes m}(X)$ of meromorphic differentials of degree $m$ on $X$ consists of families $(\omega_i)_{i \in I}$ with $\omega_i \in \Omega^{\otimes m}(V_i)$ satisfying
+    \[
+        \varphi_{ji}^*\bigl(\omega_j|_{\varphi_j(U_i \cap U_j)}\bigr) = \omega_i|_{\varphi_i(U_i \cap U_j)}
+        \qquad (i, j \in I).
+    \]
+    The graded ring of meromorphic differentials on $X$ is $\Omega(X) \defeq \bigoplus_{m \in \bbN}\Omega^{\otimes m}(X)$, with multiplication in each chart given by the local product.
+\end{definition}
+
+A nonconstant holomorphic map $f : X \to Y$ of Riemann surfaces induces a pullback $f^* : \Omega^{\otimes m}(Y) \to \Omega^{\otimes m}(X)$ by applying the local pullback formula in charts.
+
+Let $\Gamma$ be a congruence subgroup and let $\pi : \calH^* \to X(\Gamma)$ be the quotient map. Its restriction to $\calH$ induces
+\[
+    \pi^* : \Omega^{\otimes m}(X(\Gamma)) \longrightarrow \Omega^{\otimes m}(\calH), \qquad \omega \longmapsto f(z)(\dd z)^m.
+\]
+
+\begin{proof}[Local construction of the pullback]
+    Let $\varphi_j : \pi(U_j) \to V_j$ be the quotient charts, and put $\psi_j = \varphi_j \circ \pi|_{U_j}$. For $\omega = (\omega_j)_j \in \Omega^{\otimes m}(X(\Gamma))$, put $U'_j = U_j \cap \calH$ and $V'_j = \psi_j(U'_j)$. On $U'_j$, define
+    \[
+        \pi^*(\omega)|_{U'_j} = \psi_j^*(\omega_j|_{V'_j}).
+    \]
+    On $W = U'_j \cap U'_k$, put $V'_{jk} = \psi_j(W)$ and $V'_{kj} = \psi_k(W)$. The transition map $\varphi_{kj} = \varphi_k \circ \varphi_j^{-1}$ satisfies $\varphi_{kj} \circ \psi_j = \psi_k$ on $W$. By functoriality of pullback and compatibility of the $\omega_j$,
+    \[
+        \psi_k^*(\omega_k|_{V'_{kj}}) = \psi_j^*\bigl(\varphi_{kj}^*(\omega_k|_{V'_{kj}})\bigr) = \psi_j^*(\omega_j|_{V'_{jk}}),
+    \]
+    where the maps are restricted to the indicated domains. Thus the local pullbacks glue to $f(z)(\dd z)^m$ with $f$ meromorphic on $\calH$.
+\end{proof}
+
+\begin{proof}[Transformation law and behaviour at the cusps]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item For $\gamma \in \Gamma$, we have $\pi \circ \gamma = \pi$ on $\calH$. Therefore $\gamma^*\pi^*(\omega) = \pi^*(\omega)$. Using $\gamma'(z) = j(\gamma, z)^{-2}$ from \lemref{Lem:MF_slash}, we obtain
+        \[
+            f(z)(\dd z)^m = \gamma^*\bigl(f(z)(\dd z)^m\bigr) = j(\gamma, z)^{-2m}f(\gamma z)(\dd z)^m.
+        \]
+        Thus $f$ is weakly modular of weight $2m$ with respect to $\Gamma$.
+        \item Let $\alpha \in \bbQ \cup \{\infty\}$, choose $\gamma \in \SL_2(\bbZ)$ such that $\gamma\infty = \alpha$, and put $\delta = \gamma^{-1}$. Let $h = h_\alpha(\Gamma)$ and $\rho(z) = e^{2\pi iz/h}$. In the cusp chart, write $\omega = g(q)(\dd q)^m$, where $g$ is meromorphic at $q = 0$. In a neighbourhood of $\alpha$ on $\calH$, the coordinate of $\pi(z)$ is $\rho(\delta z)$, so
+        \[
+            f(z) = g(\rho(\delta z))\bigl((\rho \circ \delta)'(z)\bigr)^m.
+        \]
+        % Board issue: on expanding the derivative in the next intermediate line, the factor rho'(delta z) is missing its exponent m. The subsequent formula on the board includes that exponent.
+        Put $\widetilde f(z) = (2\pi i/h)^m q^m g(q)$, where $q = e^{2\pi iz/h}$. By the chain rule and the slash operator identities, $f = \widetilde f[\delta]_{2m}$ near $\alpha$, so
+        \[
+            (f[\gamma]_{2m})(z) = \widetilde f(z) = (2\pi i/h)^m q^m g(q)
+        \]
+        for $\Im(z)$ sufficiently large. Hence $f[\gamma]_{2m}$ is meromorphic at $\infty$ by \defref{Def:MF_at_infinity}.
+    \end{enumerate}
+\end{proof}
+
+\subsection{Automorphic Forms}\label{Sec:MF_automorphic_forms}
+
+\begin{definition}\label{Def:MF_automorphic_form}
+    Let $\Gamma$ be a congruence subgroup and let $k \in \bbZ$. An \termino{automorphic form of weight $k$}\index[zh]{zishouxingshi@自守形式}\index[en]{automorphic form@automorphic form} with respect to $\Gamma$ is a function $f$ on $\calH$ satisfying the following conditions.
+    \begin{enumerate}[label=(\arabic*)]
+        \item $f$ is meromorphic on $\calH$.
+        \item $f$ is weakly modular of weight $k$ with respect to $\Gamma$.
+        \item For every $\gamma \in \SL_2(\bbZ)$, $f[\gamma]_k$ is meromorphic at $\infty$.
+    \end{enumerate}
+    We denote the space of such forms by $\calA_k(\Gamma)$.
+\end{definition}
+
+\begin{remark}
+    We have $\mathcal{M}_k(\Gamma) \subseteq \calA_k(\Gamma)$. In weight $0$, the space $\calA_0(\Gamma)$ identifies with the field $\bbC(X(\Gamma))$ of meromorphic functions on $X(\Gamma)$. Equivalently, its elements are holomorphic maps $X(\Gamma) \to \widehat{\bbC}$ other than the constant map with value $\infty$.
+\end{remark}
+
+\begin{theorem}\label{Thm:MF_differentials_automorphic_forms}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Thm:MF_differentials_automorphic_forms:1}.}}\par\nobreak
+    The map
+    \[
+        \Omega^{\otimes m}(X(\Gamma)) \longrightarrow \calA_{2m}(\Gamma), \qquad \omega \longmapsto f \quad \text{where } \pi^*(\omega) = f(z)(\dd z)^m,
+    \]
+    is an isomorphism of $\bbC$-vector spaces.
+\end{theorem}
+
+\begin{proof}[Idea of proof]
+    The preceding pullback calculation gives the map into $\calA_{2m}(\Gamma)$. For the inverse, start with $f \in \calA_{2m}(\Gamma)$ and construct local differentials in the quotient charts whose pullbacks are $f(z)(\dd z)^m$. The local differentials then give a compatible family on $X(\Gamma)$. The lecture refers to the textbook for the details of this construction.
+\end{proof}
+
+\subsection{Riemann--Roch}\label{Sec:MF_Riemann_Roch}
+
+Let $X$ be a compact Riemann surface.
+
+\begin{definition}\label{Def:MF_divisor}
+    The \termino{group of divisors}\index[zh]{chuzi@除子}\index[en]{divisor@divisor} $\Div(X)$ is the free abelian group on the points of $X$. Its elements are formal sums $D = \sum_{x \in X}m_x x$ with $m_x \in \bbZ$ and $m_x = 0$ for all but finitely many $x$. Addition is coefficientwise:
+    \[
+        \sum_{x \in X}m_x x + \sum_{x \in X}m'_x x = \sum_{x \in X}(m_x + m'_x)x.
+    \]
+\end{definition}
+
+\begin{definition}\label{Def:MF_divisor_degree}
+    The \termino{degree of a divisor}\index[zh]{chuzidecishu@除子的次数}\index[en]{degree of a divisor@degree of a divisor} is given by the group homomorphism
+    \[
+        \deg : \Div(X) \longrightarrow \bbZ, \qquad \sum_{x \in X}m_x x \longmapsto \sum_{x \in X}m_x.
+    \]
+    Put $\Div^0(X) = \ker(\deg)$.
+\end{definition}
+
+\begin{definition}\label{Def:MF_principal_divisor}
+    Write $v_x(f) = \operatorname{ord}_x(f)$ for the order of $f \in \bbC(X)^\times$ in a local coordinate at $x$. The divisor map is the group homomorphism
+    \[
+        \operatorname{div} : \bbC(X)^\times \longrightarrow \Div(X), \qquad f \longmapsto \sum_{x \in X}v_x(f)x.
+    \]
+    Its image $\Div^\ell(X) \defeq \Im(\operatorname{div})$ is the subgroup of \termino{principal divisors}\index[zh]{zhuchuzi@主除子}\index[en]{principal divisor@principal divisor}.
+\end{definition}
+
+\begin{lemma}\label{Lem:MF_principal_divisor_degree}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_principal_divisor_degree:1}.}}\par\nobreak
+    We have $\Div^\ell(X) \subseteq \Div^0(X)$.
+\end{lemma}
+
+\begin{proof}
+    Let $f \in \bbC(X)^\times$. The degree of $\operatorname{div}(f)$ is the number of zeros minus the number of poles, counted with multiplicity. These are the fibres of $f : X \to \widehat{\bbC}$ over $0$ and $\infty$, respectively. Their counts with multiplicity are both $\deg(f)$, so $\deg(\operatorname{div}(f)) = 0$.
+    % Board proof gap: the fibre degree argument assumes f is nonconstant. For a nonzero constant, div(f) = 0 directly.
+\end{proof}
+
+Let $\omega \in \Omega^{\otimes m}(X) \setminus \{0\}$. In a chart centred at $x$, write $\omega = f_x(z)(\dd z)^m$ and put $v_x(\omega) = v_0(f_x)$. This is independent of the chart since a change of coordinate has nonvanishing derivative. Thus
+\[
+    \operatorname{div}(\omega) = \sum_{x \in X}v_x(\omega)x,
+\]
+and $\operatorname{div}(\omega\omega') = \operatorname{div}(\omega) + \operatorname{div}(\omega')$ for nonzero meromorphic differentials $\omega$ and $\omega'$.
+
+\begin{definition}\label{Def:MF_canonical_divisor}
+    A \termino{canonical divisor}\index[zh]{dianfanchuzi@典范除子}\index[en]{canonical divisor@canonical divisor} of $X$ is a divisor of the form $\operatorname{div}(\omega)$ with $\omega \in \Omega^{\otimes 1}(X) \setminus \{0\}$. We denote a canonical divisor by $K_X$.
+\end{definition}
+
+\begin{remark}
+    There exists a canonical divisor on $X$. If $\omega$ and $\omega'$ are nonzero meromorphic differentials of degree $1$, then $f = \omega/\omega' \in \bbC(X)^\times$ and
+    \[
+        \operatorname{div}(\omega) = \operatorname{div}(\omega') + \operatorname{div}(f).
+    \]
+    By \lemref{Lem:MF_principal_divisor_degree}, the canonical divisors therefore all have the same degree.
+\end{remark}
+
+\begin{definition}\label{Def:MF_divisor_space}
+    For $D = \sum_{x \in X}m_x x$ and $D' = \sum_{x \in X}m'_x x$, write $D \ge D'$ if $m_x \ge m'_x$ for all $x \in X$. Put
+    \[
+        L(D) \defeq \{0\} \cup \{f \in \bbC(X)^\times \mid \operatorname{div}(f) + D \ge 0\}.
+    \]
+    The coefficient condition for $\operatorname{div}(f) + D \ge 0$ is $v_x(f) \ge -m_x$ for all $x \in X$. The inequality $v_x(f + g) \ge \min\{v_x(f), v_x(g)\}$ gives closure under addition when $f$, $g$ and $f + g$ are nonzero. Hence $L(D)$ is a $\bbC$-vector space. Put $\ell(D) = \dim_{\bbC}L(D)$.
+    % Board omission: the implication from f in L(D) to the order bound must exclude f = 0 unless its order is defined as +infinity. The displayed definition treats zero separately.
+\end{definition}
+
+\begin{theorem}[Riemann--Roch]\label{Thm:MF_Riemann_Roch}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Thm:MF_Riemann_Roch:1}.}}\par\nobreak
+    Let $X$ be a compact Riemann surface of genus $g$ and let $K_X$ be a canonical divisor. For every $D \in \Div(X)$, we have $\ell(D) < \infty$ and
+    \[
+        \ell(D) = \deg(D) - g + 1 + \ell(K_X - D).
+    \]
+    \index[zh]{riemann-rochdingli@Riemann--Roch 定理}\index[en]{Riemann--Roch theorem@Riemann--Roch theorem}
+\end{theorem}
+
+\begin{corollary}\label{Cor:MF_Riemann_Roch}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_Riemann_Roch:1}.}}\par\nobreak
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\ell(K_X) = g$.
+        \item $\deg(K_X) = 2g - 2$.
+        \item If $\deg(D) < 0$, then $\ell(D) = 0$.
+        \item If $\deg(D) > 2g - 2$, then $\ell(D) = \deg(D) - g + 1$.
+    \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item If $f \in L(0) \setminus \{0\}$, then $\operatorname{div}(f) \ge 0$ and $\deg(\operatorname{div}(f)) = 0$, so $\operatorname{div}(f) = 0$. In particular, $f$ is holomorphic on the compact surface $X$ and hence constant. Thus $\ell(0) = 1$. Applying \namelink{Thm:MF_Riemann_Roch}{Riemann--Roch} with $D = 0$ gives $1 = -g + 1 + \ell(K_X)$.
+        \item Applying \namelink{Thm:MF_Riemann_Roch}{Riemann--Roch} with $D = K_X$ gives $g = \deg(K_X) - g + 1 + \ell(0)$, hence $\deg(K_X) = 2g - 2$.
+        \item If $f \in L(D) \setminus \{0\}$, then $\operatorname{div}(f) + D \ge 0$, so $\deg(D) = \deg(\operatorname{div}(f) + D) \ge 0$. Thus $\deg(D) < 0$ implies $L(D) = \{0\}$.
+        \item If $\deg(D) > 2g - 2$, then $\deg(K_X - D) = 2g - 2 - \deg(D) < 0$. By (3), $\ell(K_X - D) = 0$, and \namelink{Thm:MF_Riemann_Roch}{Riemann--Roch} gives $\ell(D) = \deg(D) - g + 1$.
+    \end{enumerate}
+\end{proof}
+
+\subsection{Dimensions of Spaces of Modular Forms}\label{Sec:MF_dimension_formulas}
+
+Let $\Gamma$ be a congruence subgroup, $X = X(\Gamma)$ and $\pi : \calH^* \to X$ the quotient map. To apply \phantomsection\label{Use:Thm:MF_Riemann_Roch:1}\namelink{Thm:MF_Riemann_Roch}{Riemann--Roch} to $\calM_k(\Gamma)$ and $\calS_k(\Gamma)$, we first associate a divisor on $X$ to each nonzero $f \in \calA_k(\Gamma)$.
+
+\begin{definition}[Order at a Non-Cusp]\label{Def:MF_order_non_cusp}
+    Let $\tau \in \calH$ and let $h = h_\tau(\Gamma)$ be its \phantomsection\label{Use:Def:MF_elliptic_period:1}\namelink{Def:MF_elliptic_period}{period}. The \termino{order of $f$ at $\pi(\tau)$}\index[zh]{zishouxingshi@自守形式!feijiandianchudejie@自守形式在非尖点处的阶}\index[en]{automorphic form@automorphic form!order at a non-cusp@order at a non-cusp} is
+    \[
+        v_{\pi(\tau)}(f) \defeq \frac{v_\tau(f)}{h}.
+    \]
+\end{definition}
+
+Indeed, $f(\gamma t) = j(\gamma,t)^k f(t)$ for $\gamma \in \Gamma$. Since $\gamma$ is biholomorphic and $j(\gamma,t)$ has neither zeros nor poles on $\calH$, we have $v_{\gamma\tau}(f) = v_\tau(f)$. The period is also constant on the orbit. To see the factor $1/h$, write
+\[
+    f(t) = a_n(t - \tau)^n + a_{n + 1}(t - \tau)^{n + 1} + \cdots, \qquad a_n \neq 0.
+\]
+The quotient map has ramification index $h$ at $\tau$, so the leading exponent measured in the quotient coordinate is $n/h$.
+% The board writes q = (t - tau)^h here. At an elliptic point this gives the order of the pullback of q, but (t - tau)^h need not be invariant under the stabilizer.
+
+At $\pi(\infty)$, let $h$ be the \phantomsection\label{Use:Def:MF_cusp_width:1}\namelink{Def:MF_cusp_width}{width of the cusp} and put $q_h = e^{2\pi iz/h}$. Since $\{\pm\Id\}\Gamma_\infty = \{\pm\Id\}\langle T^h\rangle$, where $T = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}$, there are three possibilities for $\Gamma_\infty$,
+\[
+    \{\pm\Id\}\langle T^h\rangle, \qquad \langle T^h\rangle, \qquad \langle -T^h\rangle.
+\]
+In the first two cases $T^h \in \Gamma$. In the last case $T^{2h} \in \Gamma$ and $j(-T^h,z) = -1$, so $f(z + h) = (-1)^k f(z)$.
+
+\begin{definition}[Regular and Irregular Cusps]\label{Def:MF_regular_irregular_cusps}
+    Let $\alpha \in \bbQ \cup \{\infty\}$, choose $\gamma \in \SL_2(\bbZ)$ with $\gamma\infty = \alpha$ and put $h = h_\alpha(\Gamma)$. The cusp $\pi(\alpha)$ is \termino{irregular}\index[zh]{jiandian@尖点!feizhengzejiandian@非正则尖点}\index[en]{cusps@cusps!irregular cusp@irregular cusp} if
+    \[
+        (\gamma^{-1}\Gamma\gamma)_\infty = \langle -T^h\rangle.
+    \]
+    Otherwise it is \termino{regular}\index[zh]{jiandian@尖点!zhengzejiandian@正则尖点}\index[en]{cusps@cusps!regular cusp@regular cusp}.
+\end{definition}
+
+\begin{definition}[Order at a Cusp]\label{Def:MF_order_cusp}
+    With the notation above, put $F = f[\gamma]_k$. The \termino{order of $f$ at $\pi(\alpha)$}\index[zh]{zishouxingshi@自守形式!jiandianchudejie@自守形式在尖点处的阶}\index[en]{automorphic form@automorphic form!order at a cusp@order at a cusp} is defined as follows.
+    \begin{enumerate}[label=(\arabic*)]
+        \item If the cusp is regular or $k$ is even, then $F(z + h) = F(z)$. Write
+        \[
+            F(z) = \sum_{n = n_0}^\infty a_n q_h^n, \qquad a_{n_0} \neq 0.
+        \]
+        Put $v_{\pi(\alpha)}(f) = n_0$.
+        \item If the cusp is irregular and $k$ is odd, then $F(z + h) = -F(z)$ and $F(z + 2h) = F(z)$. Write
+        \[
+            F(z) = \sum_{n = n_0}^\infty a_n q_{2h}^n, \qquad a_{n_0} \neq 0.
+        \]
+        Since $q_{2h}^2 = q_h$, put $v_{\pi(\alpha)}(f) = n_0/2$. Translation by $h$ changes $q_{2h}$ to $-q_{2h}$, so only odd powers occur. In particular, $v_{\pi(\alpha)}(f) \in \frac12 + \bbZ$.
+    \end{enumerate}
+\end{definition}
+
+Replacing $\gamma$ by another choice for the same cusp amounts to multiplying on the left by an element of $\Gamma$ and on the right by $\pm T^r$ for some $r \in \bbZ$. This preserves the stabilizer at $\infty$ and multiplies the Fourier coefficients by nonzero constants. Thus both the type of the cusp and the order are well-defined.
+
+\begin{definition}[Rational Divisors]\label{Def:MF_rational_divisor}
+    A \termino{rational divisor}\index[zh]{chuzi@除子!youlichuzi@有理除子}\index[en]{divisor@divisor!rational divisor@rational divisor} on $X$ is a formal sum $D = \sum_{x \in X}m_x x$ with $m_x \in \bbQ$ and $m_x = 0$ for all but finitely many $x$. Write $\Div_{\bbQ}(X)$ for the group of rational divisors. Its order relation and degree are defined as for integral divisors. The \termino{integral part}\index[zh]{chuzi@除子!chuzidezhengshubufen@除子的整数部分}\index[en]{divisor@divisor!integral part@integral part} of $D$ is
+    \[
+        \lfloor D \rfloor \defeq \sum_{x \in X}\lfloor m_x \rfloor x \in \Div(X).
+    \]
+    The \termino{divisor of an automorphic form}\index[zh]{zishouxingshi@自守形式!zishouxingshidechuzi@自守形式的除子}\index[en]{automorphic form@automorphic form!divisor@divisor} $f \in \calA_k(\Gamma) \setminus \{0\}$ is
+    \[
+        \operatorname{div}(f) \defeq \sum_{x \in X}v_x(f)x \in \Div_{\bbQ}(X).
+    \]
+\end{definition}
+
+\begin{theorem}[Dimension Formulas]\label{Thm:MF_dimension_formulas}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Thm:MF_dimension_formulas:1}.}}\par\nobreak
+    \index[zh]{moxingshikongjian@模形式空间!moxingshikongjiandeweishugongshi@模形式空间的维数公式}\index[en]{modular forms@modular forms!dimension formulas@dimension formulas}
+    Let $g$ be the genus of $X(\Gamma)$, and let $\varepsilon_2$ and $\varepsilon_3$ be the numbers of elliptic points of periods $2$ and $3$, respectively. Write $\varepsilon_\infty = \varepsilon_\infty^{\mathrm{reg}} + \varepsilon_\infty^{\mathrm{irr}}$ for the number of cusps, counted separately according to whether they are regular or irregular. Let $k \in \bbZ$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item If $k < 0$, then $\calM_k(\Gamma) = \{0\}$. If $k = 0$, then $\calM_0(\Gamma) = \bbC$ and $\calS_0(\Gamma) = \{0\}$.
+        \item If $k > 0$ is even, then
+        \[
+            \begin{aligned}
+                \dim_{\bbC}\calM_k(\Gamma) &= (k - 1)(g - 1) + \left\lfloor\frac{k}{4}\right\rfloor\varepsilon_2 + \left\lfloor\frac{k}{3}\right\rfloor\varepsilon_3 + \frac{k}{2}\varepsilon_\infty,\\
+                \dim_{\bbC}\calS_k(\Gamma) &= \begin{cases}
+                    \dim_{\bbC}\calM_k(\Gamma) - \varepsilon_\infty, & k \geq 4,\\
+                    g, & k = 2.
+                \end{cases}
+            \end{aligned}
+        \]
+        \item Let $k > 0$ be odd. If $-\Id \in \Gamma$, then $\calM_k(\Gamma) = \{0\}$. Suppose $-\Id \notin \Gamma$. For $k \geq 3$ we have
+        \[
+            \begin{aligned}
+                \dim_{\bbC}\calM_k(\Gamma) &= (k - 1)(g - 1) + \left\lfloor\frac{k}{3}\right\rfloor\varepsilon_3 + \frac{k}{2}\varepsilon_\infty^{\mathrm{reg}} + \frac{k - 1}{2}\varepsilon_\infty^{\mathrm{irr}},\\
+                \dim_{\bbC}\calS_k(\Gamma) &= \dim_{\bbC}\calM_k(\Gamma) - \varepsilon_\infty^{\mathrm{reg}}.
+            \end{aligned}
+        \]
+        For $k = 1$, if $\varepsilon_\infty^{\mathrm{reg}} > 2g - 2$, then
+        \[
+            \dim_{\bbC}\calM_1(\Gamma) = \frac{\varepsilon_\infty^{\mathrm{reg}}}{2}, \qquad \dim_{\bbC}\calS_1(\Gamma) = 0.
+        \]
+        If $\varepsilon_\infty^{\mathrm{reg}} \leq 2g - 2$, then
+        \[
+            \dim_{\bbC}\calM_1(\Gamma) \geq \frac{\varepsilon_\infty^{\mathrm{reg}}}{2}, \qquad
+            \dim_{\bbC}\calS_1(\Gamma) = \dim_{\bbC}\calM_1(\Gamma) - \frac{\varepsilon_\infty^{\mathrm{reg}}}{2}.
+        \]
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+    Suppose first that we have chosen $0 \neq f \in \calA_k(\Gamma)$. For positive $k$ with $k$ even or $-\Id \notin \Gamma$, the existence of such an $f$ is left as an exercise. Since the quotient of two forms of the same weight is of weight $0$, we have
+    \[
+        \calA_k(\Gamma) = \calA_0(\Gamma)f = \bbC(X)f.
+    \]
+    Put $D = \lfloor\operatorname{div}(f)\rfloor$. For $f_0 \in \bbC(X)^\times$,
+    \[
+        \begin{aligned}
+            f_0 f \in \calM_k(\Gamma)
+            &\Longleftrightarrow \operatorname{div}(f_0) + \operatorname{div}(f) \geq 0\\
+            &\Longleftrightarrow \operatorname{div}(f_0) + D \geq 0,
+        \end{aligned}
+    \]
+    since $\operatorname{div}(f_0)$ has integral coefficients. Hence division by $f$ gives
+    \[
+        \calM_k(\Gamma) \simeq L(D), \qquad \dim_{\bbC}\calM_k(\Gamma) = \ell(D).
+    \]
+
+    \textit{Positive even weight.} Let $k = 2m > 0$. By \phantomsection\label{Use:Thm:MF_differentials_automorphic_forms:1}\thmref{Thm:MF_differentials_automorphic_forms}, we have an isomorphism
+    \[
+        \calA_k(\Gamma) \longrightarrow \Omega^{\otimes m}(X), \qquad f \longmapsto \omega(f), \qquad \pi^*\omega(f) = f(t)(\dd t)^m.
+    \]
+    Let $x_{2,i}$ and $x_{3,i}$ denote the elliptic points of periods $2$ and $3$, respectively, and let $x_i$ denote the cusps. Put $C = \sum_i x_i$. We use the formal notation
+    \[
+        \operatorname{div}(\dd\tau) \defeq -\frac12\sum_i x_{2,i} - \frac23\sum_i x_{3,i} - C \in \Div_{\bbQ}(X).
+    \]
+    To compare the orders of $\omega(f)$ and $f$, write $\omega(f) = b(q)(\dd q)^m$ in a local coordinate $q$ centred at $x$. Then $v_x(\omega(f)) = v_0(b)$.
+
+    At $x = \pi(\tau)$ with $\tau \in \calH$, put $h = h_\tau(\Gamma)$ and take $u = \delta_\tau(t)$, $q = u^h$. Write $f(t)(\dd t)^m = F(u)(\dd u)^m$. Since $u$ is a local coordinate at $\tau$, $v_0(F) = v_\tau(f)$. Pulling back by $u \mapsto u^h$ gives
+    \[
+        F(u) = b(u^h)(hu^{h - 1})^m.
+    \]
+    Equivalently, putting $G(q) = (hq)^m b(q)$, we have $G(u^h) = u^m F(u)$ and
+    \[
+        \omega(f) = \frac{G(q)}{(hq)^m}(\dd q)^m, \qquad
+        v_x(\omega(f)) = \frac{v_\tau(f) + m}{h} - m = v_x(f) - m\left(1 - \frac1h\right).
+    \]
+    In particular, $v_x(\omega(f)) = v_x(f)$ at a non-elliptic point.
+
+    At $x = \pi(\alpha)$ with $\alpha \in \bbQ \cup \{\infty\}$, choose $\gamma\infty = \alpha$ as above. Write $(f[\gamma]_k)(z) = G(q)$, where $q = e^{2\pi iz/h}$ and $h = h_\alpha(\Gamma)$. Since $\dd q = (2\pi i/h)q\,\dd z$, we obtain
+    \[
+        \omega(f) = \frac{G(q)}{(2\pi i q/h)^m}(\dd q)^m, \qquad v_x(\omega(f)) = v_0(G) - m = v_x(f) - m.
+    \]
+    Combining the two calculations gives
+    \[
+        \operatorname{div}(\omega(f)) = \operatorname{div}(f) + m\operatorname{div}(\dd\tau).
+    \]
+    Since $\operatorname{div}(\omega(f))$ is integral, it follows that
+    \[
+        D = \operatorname{div}(\omega(f)) + \left\lfloor\frac{k}{4}\right\rfloor\sum_i x_{2,i} + \left\lfloor\frac{k}{3}\right\rfloor\sum_i x_{3,i} + \frac{k}{2}C.
+    \]
+
+    Choose $0 \neq \lambda \in \Omega^{\otimes 1}(X)$ and put $K_X = \operatorname{div}(\lambda)$. Since $\omega(f)/\lambda^m \in \bbC(X)^\times$, its divisor has degree $0$ by \phantomsection\label{Use:Lem:MF_principal_divisor_degree:1}\lemref{Lem:MF_principal_divisor_degree}. Thus by \phantomsection\label{Use:Cor:MF_Riemann_Roch:1}\corref{Cor:MF_Riemann_Roch}(2),
+    \[
+        \deg(\operatorname{div}(\omega(f))) = m\deg(K_X) = m(2g - 2) = k(g - 1).
+    \]
+    As $k$ is even, $\lfloor k/4\rfloor \geq (k - 2)/4$ and $\lfloor k/3\rfloor \geq (k - 2)/3$. Hence
+    \[
+        \begin{aligned}
+            \deg(D) &= k(g - 1) + \left\lfloor\frac{k}{4}\right\rfloor\varepsilon_2 + \left\lfloor\frac{k}{3}\right\rfloor\varepsilon_3 + \frac{k}{2}\varepsilon_\infty\\
+            &\geq \frac{k}{2}(2g - 2) + \frac{k - 2}{4}\varepsilon_2 + \frac{k - 2}{3}\varepsilon_3 + \frac{k}{2}\varepsilon_\infty\\
+            &= 2g - 2 + \frac{k - 2}{2}\left(2g - 2 + \frac{\varepsilon_2}{2} + \frac{2\varepsilon_3}{3} + \varepsilon_\infty\right) + \varepsilon_\infty\\
+            &\geq 2g - 2 + \varepsilon_\infty > 2g - 2.
+        \end{aligned}
+    \]
+    The expression in parentheses is positive by the \phantomsection\label{Use:Thm:MF_genus_formula:1}\namelink{Thm:MF_genus_formula}{genus formula}, and there is at least one cusp. Part (4) of the same corollary gives $\dim_{\bbC}\calM_k(\Gamma) = \deg(D) - g + 1$, as claimed.
+
+    For $f_0 \in \bbC(X)^\times$, the additional condition for a cusp form is that $f_0 f$ vanish at every cusp. Since the orders at the cusps are integral,
+    \[
+        f_0 f \in \calS_k(\Gamma) \Longleftrightarrow \operatorname{div}(f_0) + \operatorname{div}(f) \geq C
+        \Longleftrightarrow \operatorname{div}(f_0) + D - C \geq 0.
+    \]
+    Thus $\calS_k(\Gamma) \simeq L(D - C)$. If $k \geq 4$, the preceding estimate gives
+    \[
+        \deg(D - C) \geq 2g - 2 + \frac{k - 2}{2}\left(2g - 2 + \frac{\varepsilon_2}{2} + \frac{2\varepsilon_3}{3} + \varepsilon_\infty\right) > 2g - 2.
+    \]
+    Consequently
+    \[
+        \dim_{\bbC}\calS_k(\Gamma) = \ell(D - C) = \deg(D) - \varepsilon_\infty - g + 1 = \dim_{\bbC}\calM_k(\Gamma) - \varepsilon_\infty.
+    \]
+    If $k = 2$, then $D - C = \operatorname{div}(\omega(f))$ is a canonical divisor, so $\dim_{\bbC}\calS_2(\Gamma) = \ell(K_X) = g$.
+
+    \textit{Nonpositive weight.} An element of $\calM_0(\Gamma)$ is a meromorphic function on $X$ without poles. Since $X$ is compact and connected, it is constant. Thus $\calM_0(\Gamma) = \bbC$ and $\calS_0(\Gamma) = \{0\}$. If $k < 0$ and $f \in \calM_k(\Gamma)$, then $0 \neq \Delta \in \calS_{12}(\SL_2(\bbZ))$ gives
+    \[
+        f^{12}\Delta^{-k} \in \calS_0(\Gamma) = \{0\},
+    \]
+    whence $f = 0$.
+
+    \textit{Positive odd weight.} If $-\Id \in \Gamma$, then $f = f[-\Id]_k = -f$ for every $f \in \calA_k(\Gamma)$. Otherwise, take $0 \neq f \in \calA_k(\Gamma)$ and apply the even weight calculation to $f^2 \in \calA_{2k}(\Gamma)$. There are no elliptic points of period $2$, since a lift of an element of order $2$ in the projective stabilizer squares to $-\Id$. At each irregular cusp a holomorphic form of odd weight already vanishes. Thus, writing $C_{\mathrm{reg}}$ for the sum of the regular cusps, we have
+    \[
+        \calM_k(\Gamma) \simeq L(D), \qquad \calS_k(\Gamma) \simeq L(D - C_{\mathrm{reg}}).
+    \]
+    % The board ends with f^2 and "similar argument". The following calculation spells out this step.
+    To see how the two types of cusps enter the calculation, put $C_{\mathrm{irr}} = C - C_{\mathrm{reg}}$. Then
+    \[
+        2\operatorname{div}(f) = \operatorname{div}(\omega(f^2)) + \frac{2k}{3}\sum_i x_{3,i} + kC.
+    \]
+    At $x_{3,i}$ the order of $f$ lies in $\frac13\bbZ$, so its fractional part is that of $k/3$. At an irregular cusp the fractional part is $1/2$. Hence
+    \[
+        D = \frac12\operatorname{div}(\omega(f^2)) + \left\lfloor\frac{k}{3}\right\rfloor\sum_i x_{3,i} + \frac{k}{2}C_{\mathrm{reg}} + \frac{k - 1}{2}C_{\mathrm{irr}}.
+    \]
+    For $k \geq 3$ the same degree estimate gives $\deg(D) \geq \deg(D - C_{\mathrm{reg}}) > 2g - 2$. For $k = 1$, $2D - C_{\mathrm{reg}} = \operatorname{div}(\omega(f^2))$ is canonical. Taking this divisor for $K_X$ gives
+    \[
+        K_X - D = D - C_{\mathrm{reg}}, \qquad
+        \ell(D) - \ell(D - C_{\mathrm{reg}}) = \deg(D) - g + 1 = \frac{\varepsilon_\infty^{\mathrm{reg}}}{2}.
+    \]
+    If $\varepsilon_\infty^{\mathrm{reg}} > 2g - 2$, then $\deg(D - C_{\mathrm{reg}}) = g - 1 - \varepsilon_\infty^{\mathrm{reg}}/2 < 0$, so $\ell(D - C_{\mathrm{reg}}) = 0$.
+\end{proof}
+
+\begin{theorem}[The Full Modular Group]\label{Thm:MF_full_group_structure}
+    Put $\Gamma = \SL_2(\bbZ)$. Then $\calM_0(\Gamma) = \bbC$ and $\calS_0(\Gamma) = \{0\}$. For $k < 4$ with $k \neq 0$, and for all odd $k$, we have $\calM_k(\Gamma) = \{0\}$.
+
+    For even $k \geq 4$, let $E_k$ be the \phantomsection\label{Use:Def:MF_normalized_Eisenstein:1}\namelink{Def:MF_normalized_Eisenstein}{normalized Eisenstein series} of weight $k$. Then
+    \[
+        \calM_k(\Gamma) = \calS_k(\Gamma) \oplus \bbC E_k, \qquad
+        \dim_{\bbC}\calS_k(\Gamma) = \begin{cases}
+            \lfloor k/12\rfloor - 1, & k \equiv 2 \pmod{12},\\
+            \lfloor k/12\rfloor, & \text{otherwise}.
+        \end{cases}
+    \]
+    Moreover, as a graded ring and an ideal in this ring, respectively,
+    \[
+        \calM(\Gamma) = \bbC[E_4,E_6], \qquad \calS(\Gamma) = \Delta\calM(\Gamma).
+    \]
+\end{theorem}
+
+\begin{proof}
+    The dimension statements follow by substituting $g = 0$ and $\varepsilon_2 = \varepsilon_3 = \varepsilon_\infty = 1$ in the dimension formulas and considering the even residue classes modulo $12$. Subtracting $f(\infty)E_k$ from $f$ gives the direct sum decomposition.
+
+    By the \phantomsection\label{Use:Cor:MF_Delta_product:1}\namelink{Cor:MF_Delta_product}{product formula for the discriminant}, $\Delta_{\mathrm{norm}}$ has no zeros on $\calH$ and a simple zero at $\infty$. Hence multiplication by $\Delta_{\mathrm{norm}}$ gives an isomorphism
+    \[
+        \calM_{k - 12}(\Gamma) \longrightarrow \calS_k(\Gamma).
+    \]
+    This proves the assertion about the ideal. For even $k \geq 4$ choose $a,b \geq 0$ with $4a + 6b = k$. For $f \in \calM_k(\Gamma)$,
+    \[
+        \frac{f - f(\infty)E_4^aE_6^b}{\Delta_{\mathrm{norm}}} \in \calM_{k - 12}(\Gamma).
+    \]
+    Since $\Delta_{\mathrm{norm}} = (E_4^3 - E_6^2)/1728$, induction on $k$ proves generation.
+
+    At the fixed points $i$ and $\rho = (-1 + i\sqrt{3})/2$, the transformation law gives $E_6(i) = 0$ and $E_4(\rho) = 0$. Also $E_4(i) = 1 + 240\sum_{n \geq 1}\sigma_3(n)e^{-2\pi n} > 0$. If there were a nontrivial relation in the graded ring, take a nonzero homogeneous relation $\sum_{4a + 6b = k}c_{a,b}E_4^a E_6^b = 0$ of least weight. Evaluation at $i$ eliminates the only possible term with $b = 0$. Dividing by $E_6$ then gives a relation of smaller weight, a contradiction.
+\end{proof}
+
+\begin{remarkstar}
+    In the second half of the course we write $f|_k\gamma$ for the action $f[\gamma]_k$ of the \phantomsection\label{Use:Def:MF_slash:1}\namelink{Def:MF_slash}{weight-$k$ slash operator}. Thus the transformation law for a weakly modular function of weight $k$ with respect to $\Gamma$ reads $f|_k\gamma = f$ for every $\gamma \in \Gamma$.
+\end{remarkstar}
+
+% Modular forms for students, Sections 1.2.2 and 1.4.2.
+\subsection{Sums of Four Squares}\label{Sec:MF_four_squares}
+
+\begin{theorem}[Jacobi's Four-Square Theorem]\label{Thm:MF_four_squares}
+    \index[zh]{Jacobisipingfanghedingli@Jacobi 四平方和定理}\index[en]{jacobi four-square theorem@Jacobi's four-square theorem}
+    For $n \geq 1$, put $r_4(n) = \#\{(n_1,n_2,n_3,n_4) \in \bbZ^4 \mid n_1^2 + n_2^2 + n_3^2 + n_4^2 = n\}$. Then
+    \[
+        r_4(n) = 8\sum_{\substack{d \mid n\\4 \nmid d}}d.
+    \]
+\end{theorem}
+
+For instance, the representations of $5$ are obtained by permuting $(\pm 1,\pm 2,0,0)$. There are $4 \cdot 3 \cdot 4 = 48 = 8(1 + 5)$ of them.
+
+\begin{definition}\label{Def:MF_theta}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_theta:1}.}}\par\nobreak
+    For $\Re(t) > 0$ define the \termino{theta series}\index[zh]{thetajishu@$\theta$ 级数}\index[en]{theta series@theta series}
+    \[
+        \theta(t) \defeq \sum_{n \in \bbZ}e^{-\pi t n^2}, \qquad
+        \Theta(z) \defeq \theta(-2iz) = \sum_{n \in \bbZ}q^{n^2} = 1 + 2\sum_{n \geq 1}q^{n^2}.
+    \]
+    Here $z \in \calH$ and $q = e^{2\pi iz}$. Both series converge normally on their respective half-planes.
+\end{definition}
+
+The lecture notes give the expansion
+\[
+    \Theta(z)^4 = 1 + 8\sum_{n \geq 1}r_4(n)q^n.
+\]
+% 待查：原讲义第 7 页和第 17 页均写有因子 8，照原文保留。按第 6 页 r_4 的计数定义，q 的系数应为 r_4(1) = 8，而上式给出 64。核对展开式与 Jacobi 公式中因子 8 的位置。
+
+\begin{proposition}\label{Prop:MF_theta_fourth}
+    We have $\Theta^4 \in \calM_2(\Gamma_0(4))$.
+\end{proposition}
+
+\begin{proof}
+    The \phantomsection\label{Use:Prop:MF_theta_inversion:1}\namelink{Prop:MF_theta_inversion}{functional equation of the theta series} gives $\Theta(-1/(4z)) = \sqrt{-2iz}\,\Theta(z)$. Put $Wz = -1/(4z)$. Since $\Theta(z + 1) = \Theta(z)$ and $WT^{-1}Wz = z/(4z + 1)$, applying the inversion formula twice gives
+    \[
+        \Theta\left(\frac{z}{4z + 1}\right)^4 = (4z + 1)^2\Theta(z)^4.
+    \]
+    As an exercise, show that $-\Id$, $T$ and $\begin{pmatrix}1 & 0\\4 & 1\end{pmatrix}$ generate $\Gamma_0(4)$. This proves the transformation law. Since $r_4(n) \leq (2\sqrt n + 1)^4 = O(n^2)$, the \phantomsection\label{Use:Prop:MF_cusp_growth:1}\namelink{Prop:MF_cusp_growth}{Fourier coefficient criterion} gives holomorphy at all cusps.
+\end{proof}
+
+\begin{proposition}
+    For $N \geq 1$ put $G_{2,N}(z) = G_2(z) - NG_2(Nz)$. Then $G_{2,N} \in \calM_2(\Gamma_0(N))$. Moreover,
+    \[
+        \calM_2(\Gamma_0(4)) = \bbC G_{2,2} \oplus \bbC G_{2,4}, \qquad
+        \Theta^4 = -\frac{1}{\pi^2}G_{2,4}.
+    \]
+\end{proposition}
+
+\begin{proof}
+    For $\gamma = \begin{pmatrix}a & b\\c & d\end{pmatrix} \in \Gamma_0(N)$, the matrix $\begin{pmatrix}a & Nb\\c/N & d\end{pmatrix}$ belongs to $\SL_2(\bbZ)$ and sends $Nz$ to $N\gamma z$. The two extra terms in the transformation law of $G_2$ cancel. The Fourier coefficients have polynomial growth since $\sigma_1(n) \leq n^2$.
+
+    The group $\Gamma_0(4)$ has index $6$, three cusps represented by $\infty,0,1/2$ and no elliptic points. Indeed, the standard index formula gives $6$, and the three representatives have distinct values of $\gcd(c,4)$ for a reduced fraction $a/c$. Their widths $1,4,1$ already sum to $6$. The genus formula now forces $g = \varepsilon_2 = \varepsilon_3 = 0$. Thus $\dim_{\bbC}\calM_2(\Gamma_0(4)) = 2$. The expansions
+    \[
+        G_{2,2} = -\frac{\pi^2}{3}(1 + 24q + \cdots), \qquad G_{2,4} = -\pi^2(1 + 8q + \cdots)
+    \]
+    prove linear independence. Comparing with $(1 + 2q + \cdots)^4$ gives the second assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of the calculation]
+    With $\sigma_1(a) = 0$ for $a \notin \bbZ_{>0}$, the coefficient of $q^n$ in $-G_{2,4}/\pi^2$ is
+    \[
+        8\bigl(\sigma_1(n) - 4\sigma_1(n/4)\bigr) = 8\left(\sum_{d \mid n}d - \sum_{4d \mid n}4d\right) = 8\sum_{\substack{d \mid n\\4 \nmid d}}d.
+    \]
+    % 待查：原讲义第 17 页从此处得到 r_4(n)，与上面照录的 Theta^4 展开式的系数约定有冲突。
+\end{proof}
+
+\subsection{Old Forms}\label{Sec:MF_old_forms}
+
+\begin{definition}\label{Def:MF_GL_slash}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_GL_slash:1}.}}\par\nobreak
+    For $\alpha = \begin{pmatrix}a & b\\c & d\end{pmatrix} \in \GL_2(\bbQ)^+$, where the superscript means positive determinant, extend the \termino{slash operator}\index[zh]{quankxiegangsuanzi@权 $k$ 斜杠算子!zhengxinglieshi@正行列式矩阵的权 $k$ 斜杠算子}\index[en]{slash operator@slash operator!positive determinant@matrices of positive determinant} by
+    \[
+        (f|_k\alpha)(z) \defeq (\det\alpha)^{k/2}(cz + d)^{-k}f\left(\frac{az + b}{cz + d}\right).
+    \]
+\end{definition}
+
+The cocycle identity for $j$ and multiplicativity of the determinant give $(f|_k\alpha)|_k\beta = f|_k(\alpha\beta)$. Positive scalar matrices act trivially. For $D_d = \begin{pmatrix}d & 0\\0 & 1\end{pmatrix}$ with $d > 0$, we have $(f|_kD_d)(z) = d^{k/2}f(dz)$.
+
+\begin{lemma}\label{Lem:MF_rational_cusps}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_rational_cusps:1}.}}\par\nobreak
+    Suppose $f$ is holomorphic on $\calH$ and $f|_k\gamma$ has an integral period for every $\gamma \in \SL_2(\bbZ)$. Then $f|_k\alpha$ has an integral period for every $\alpha \in \GL_2(\bbQ)^+$. If all the former functions are holomorphic at $\infty$, or all vanish there, the same holds for the latter.
+\end{lemma}
+
+\begin{proof}
+    Choose $\gamma \in \SL_2(\bbZ)$ with $\gamma\infty = \alpha\infty$. Then $\gamma^{-1}\alpha$ is upper triangular and acts by $z \mapsto rz + s$ with $r \in \bbQ_{>0}$, $s \in \bbQ$. Up to a nonzero constant, $f|_k\alpha$ is $(f|_k\gamma)(rz + s)$. If $h$ is a period of $f|_k\gamma$, choose $H \in \bbZ_{>0}$ with $rH/h \in \bbZ$. The substitution sends $q_h$ to $e^{2\pi i s/h}q_H^{rH/h}$, proving both assertions.
+\end{proof}
+
+\begin{corollary}\label{Cor:MF_old_forms}
+    If $N = Md$ with $M,d \in \bbZ_{>0}$, then $f(z) \mapsto f(dz)$ maps $\calM_k(\Gamma_0(M))$ into $\calM_k(\Gamma_0(N))$ and preserves cuspidality. The same holds for $\Gamma_1$ and for principal congruence subgroups.
+\end{corollary}
+
+\begin{proof}
+    For $\gamma = \begin{pmatrix}a & b\\c & e\end{pmatrix} \in \Gamma_0(N)$ we have
+    \[
+        D_d\gamma D_d^{-1} = \begin{pmatrix}a & db\\c/d & e\end{pmatrix} \in \Gamma_0(M).
+    \]
+    The same calculation respects the additional congruences for the other two groups. Thus $f|_kD_d$ has the required transformation law. The lemma gives the conditions at the cusps.
+\end{proof}
+
+For $d > 1$ and $f \in \calS_k(\Gamma_0(M))$, the forms $f(z)$ and $f(dz)$ viewed at level $Md$ are called \termino{old forms}\index[zh]{jiumoxingshi@旧模形式}\index[en]{old form@old form}.

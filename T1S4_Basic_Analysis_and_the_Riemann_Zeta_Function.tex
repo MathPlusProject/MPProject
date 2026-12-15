@@ -1,0 +1,191 @@
+% Modular forms for students, Section 2, pp. 19--26.
+\section{Basic Analysis and the Riemann Zeta Function}\label{Sec:MF_analysis_zeta}
+
+\subsection{Fourier Transform and Poisson's Formula}\label{Sec:MF_Fourier_transform}
+
+\begin{definition}
+    The \termino{Schwartz space}\index[zh]{Schwartzkongjian@Schwartz 空间}\index[en]{schwartz space@Schwartz space} $\calS(\bbR)$ consists of smooth functions $f : \bbR \to \bbC$ such that $|x|^C f^{(r)}(x) \to 0$ as $|x| \to \infty$ for every $C > 0$ and every integer $r \geq 0$. The \termino{Fourier transform}\index[zh]{Fourierbianhuan@Fourier 变换}\index[en]{fourier transform@Fourier transform} of $f$ is
+    \[
+        \widehat f(x) \defeq \int_{\bbR} f(y)e^{2\pi ixy}\,\dd y.
+    \]
+\end{definition}
+
+The Fourier transform maps $\calS(\bbR)$ bijectively onto itself. With this choice of sign, the Fourier inversion formula reads $\widehat{\widehat f}(x) = f(-x)$.
+
+\begin{lemma}\label{Lem:MF_gaussian}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_gaussian:1}.}}\par\nobreak
+    For $t > 0$ put $f_t(x) = e^{-\pi tx^2}$. Then $\widehat f_t(x) = t^{-1/2}f_{1/t}(x)$.
+\end{lemma}
+
+\begin{proof}
+    Completing the square gives
+    \[
+        \widehat f_t(x) = e^{-\pi x^2/t}\int_{\bbR - ix/t}e^{-\pi ty^2}\,\dd y
+        = t^{-1/2}e^{-\pi x^2/t}\int_{\bbR}e^{-\pi y^2}\,\dd y.
+    \]
+    To move the line of integration, close the rectangle at $\Re(y) = \pm R$. The integrand on the vertical sides is bounded by $e^{-\pi tR^2 + \pi x^2/t}$, so their integrals tend to $0$. The remaining integral is positive and its square is
+    \[
+        \int_{\bbR^2}e^{-\pi(x^2 + y^2)}\,\dd x\,\dd y = 2\pi\int_0^\infty re^{-\pi r^2}\,\dd r = 1.
+    \]
+\end{proof}
+
+\begin{proposition}[Poisson Summation Formula]\label{Prop:MF_Poisson}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_Poisson:1}.}}\par\nobreak
+    \index[zh]{Poissonqiuhegongshi@Poisson 求和公式}\index[en]{poisson summation formula@Poisson summation formula}
+    For $f \in \calS(\bbR)$ both series converge absolutely and
+    \[
+        \sum_{n \in \bbZ}f(n) = \sum_{n \in \bbZ}\widehat f(n).
+    \]
+\end{proposition}
+
+\begin{proof}
+    Put $F(x) = \sum_{n \in \bbZ}f(x + n)$. The series and all its derivatives converge uniformly on compact sets, so $F$ is smooth and $1$-periodic. Its $m$-th Fourier coefficient is
+    \[
+        \int_0^1 F(x)e^{-2\pi imx}\,\dd x
+        = \sum_{n \in \bbZ}\int_n^{n + 1}f(u)e^{-2\pi imu}\,\dd u = \widehat f(-m).
+    \]
+    The Fourier series of a $C^2$ periodic function converges absolutely and uniformly to the function. Evaluate at $0$ and replace $m$ by $-m$.
+\end{proof}
+
+\begin{proposition}\label{Prop:MF_theta_inversion}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_theta_inversion:1}.}}\par\nobreak
+    For $\Re(t) > 0$ the \phantomsection\label{Use:Def:MF_theta:1}\namelink{Def:MF_theta}{theta series} satisfies
+    \[
+        \theta(1/t) = \sqrt t\,\theta(t),
+    \]
+    where $\sqrt t$ is positive on the positive real axis.
+\end{proposition}
+
+\begin{proof}
+    For $t > 0$, apply the \phantomsection\label{Use:Prop:MF_Poisson:1}\namelink{Prop:MF_Poisson}{Poisson summation formula} to $f_t$. By \phantomsection\label{Use:Lem:MF_gaussian:1}\lemref{Lem:MF_gaussian}, we get
+    \[
+        \theta(t) = \sum_{n \in \bbZ}\widehat f_t(n) = t^{-1/2}\theta(1/t).
+    \]
+    Both sides are holomorphic on the right half-plane, so the identity extends to that half-plane.
+\end{proof}
+
+\begin{remark}[Application to Eisenstein Series]
+    Let $z \in \calH$ and $k \geq 2$ be an integer. For $f(u) = (u - z)^{-k}$ the periodization and its first two derivatives converge uniformly on $[0,1]$. Thus the proof of Poisson's formula still applies. To compute $\widehat f(v)$, integrate $(u - z)^{-k}e^{2\pi iuv}$ along $[-R,R]$ and close the contour in the upper half-plane for $v > 0$ and in the lower half-plane for $v \leq 0$.
+    \[
+        \begin{tikzpicture}[scale=0.78]
+            \foreach \s/\a/\txt in {1/0/{v > 0},-1/6/{v \leq 0}} {
+                \begin{scope}[xshift=\a cm]
+                    \draw[->] (-2.4,0) -- (2.5,0) node[right] {$x$};
+                    \draw[->] (0,-2.2) -- (0,2.3) node[above] {$y$};
+                    \draw[thick,->] (-2,0) -- (-0.8,0);
+                    \draw[thick] (-0.8,0) -- (2,0);
+                    \draw[thick,->] (2,0) arc (0:{65*\s}:2);
+                    \draw[thick] ({2*cos(65*\s)},{2*sin(65*\s)}) arc ({65*\s}:{180*\s}:2);
+                    \fill (0.65,0.8) circle (1.5pt) node[right] {$z$};
+                    \node[below left] at (-2,0) {$-R$};
+                    \node[below right] at (2,0) {$R$};
+                    \node at (0,-2.7) {$\txt$};
+                \end{scope}
+            }
+        \end{tikzpicture}
+    \]
+    On the chosen semicircle the integral is bounded in absolute value by $\pi R(R - |z|)^{-k}$, which tends to $0$. Only the upper contour encloses $z$. Taking the coefficient of $(u - z)^{k - 1}$ in the exponential and multiplying by $2\pi i$ gives
+    \[
+        \widehat f(v) = \begin{cases}
+            \dfrac{(2\pi i)^k}{(k - 1)!}v^{k - 1}e^{2\pi ivz}, & v > 0,\\
+            0, & v \leq 0.
+        \end{cases}
+    \]
+    We recover the identity
+    \[
+        \sum_{n \in \bbZ}(n - z)^{-k} = \frac{(2\pi i)^k}{(k - 1)!}\sum_{n \geq 1}n^{k - 1}e^{2\pi inz}.
+    \]
+\end{remark}
+
+\subsection{Mellin Transform}\label{Sec:MF_Mellin}
+
+\begin{definition}
+    Let $f : \bbR_{>0} \to \bbC$ be continuous. Suppose $t^A f(t)$ is bounded near $0$ and $t^B f(t)$ is bounded near $\infty$, where $A < B$. The \termino{Mellin transform}\index[zh]{Mellinbianhuan@Mellin 变换}\index[en]{mellin transform@Mellin transform} of $f$ is
+    \[
+        Mf(s) \defeq \int_0^\infty f(t)t^s\frac{\dd t}{t}, \qquad A < \Re(s) < B.
+    \]
+    The integral converges absolutely and locally uniformly in this strip, hence defines a holomorphic function there. We say $f$ \termino{decays rapidly}\index[zh]{kuaisushuaijian@快速衰减}\index[en]{rapid decay@rapid decay} at either endpoint if $t^M f(t)$ is bounded there for every $M \in \bbZ$.
+\end{definition}
+
+\begin{example}
+    For $f(t) = e^{-t}$ we obtain the \termino{Gamma function}\index[zh]{Gammahanshu@Gamma 函数}\index[en]{gamma function@Gamma function}
+    \[
+        \Gamma(s) = \int_0^\infty e^{-t}t^s\frac{\dd t}{t}, \qquad \Re(s) > 0.
+    \]
+    Integration by parts gives $\Gamma(s + 1) = s\Gamma(s)$. Since $\Gamma(1) = 1$, we have $\Gamma(n) = (n - 1)!$ for $n \geq 1$. The recurrence continues $\Gamma$ meromorphically to $\bbC$, with simple poles at $-n$, $n \geq 0$, of residue $(-1)^n/n!$. The reflection formula $\Gamma(s)\Gamma(1 - s) = \pi/\sin(\pi s)$ gives $\Gamma(1/2) = \sqrt\pi$ and shows that $\Gamma$ has no zeros. Thus $1/\Gamma$ is entire.
+\end{example}
+
+\begin{example}
+    For $f(t) = t/(e^t - 1)$ and $\Re(s) > 1$, expand the denominator and substitute $u = nt$ to obtain
+    \[
+        Mf(s - 1) = \sum_{n \geq 1}\int_0^\infty e^{-nt}t^s\frac{\dd t}{t}
+        = \Gamma(s)\sum_{n \geq 1}n^{-s} = \Gamma(s)\zeta(s).
+    \]
+    The same calculation with $\Re(s)$ in place of $s$ justifies the interchange by absolute convergence.
+\end{example}
+
+\begin{proposition}\label{Prop:MF_Mellin_continuation}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_Mellin_continuation:1}.}}\par\nobreak
+    Suppose $f$ decays rapidly at $\infty$ and $f(t) = \sum_{n = 0}^{N - 1}a_nt^n + O(t^N)$ as $t \to 0$ for every $N \geq 1$. Then $Mf$, initially holomorphic for $\Re(s) > 0$, extends meromorphically to $\bbC$. Its only possible poles are simple poles at $-n$ with residues $a_n$ for $n \geq 0$.
+\end{proposition}
+
+\begin{proof}
+    Split the integral at $1$ and subtract the first $N$ terms on $(0,1)$,
+    \[
+        Mf(s) = \int_0^1\left(f(t) - \sum_{n = 0}^{N - 1}a_nt^n\right)t^s\frac{\dd t}{t}
+        + \sum_{n = 0}^{N - 1}\frac{a_n}{s + n} + \int_1^\infty f(t)t^s\frac{\dd t}{t}.
+    \]
+    The first integral is holomorphic for $\Re(s) > -N$ and the last is entire. Now let $N$ tend to infinity.
+\end{proof}
+
+\subsection{The Riemann Zeta Function}\label{Sec:MF_zeta}
+
+\begin{theorem}\label{Thm:MF_zeta_continuation}
+    The \termino{Riemann zeta function}\index[zh]{Riemannzetahanshu@Riemann $\zeta$ 函数}\index[en]{riemann zeta function@Riemann zeta function} $\zeta(s) = \sum_{n \geq 1}n^{-s}$ for $\Re(s) > 1$ extends meromorphically to $\bbC$ with a single simple pole at $1$ of residue $1$. For $n \geq 0$,
+    \[
+        \zeta(-n) = (-1)^n\frac{B_{n + 1}}{n + 1}.
+    \]
+\end{theorem}
+
+\begin{proof}
+    Apply \phantomsection\label{Use:Prop:MF_Mellin_continuation:1}\propref{Prop:MF_Mellin_continuation} to $t/(e^t - 1)$, whose Taylor coefficients are $B_n/n!$. At $s = 1$ the residue of $\Gamma(s)\zeta(s)$ is $B_0 = 1$. At $s = -n$ divide the residue $B_{n + 1}/(n + 1)!$ by $(-1)^n/n!$. In particular, $\zeta(0) = -1/2$ and $\zeta(-1) = -1/12$ by analytic continuation.
+\end{proof}
+
+\begin{theorem}[Functional Equation]\label{Thm:MF_zeta_functional}
+    Put $\zeta_\infty(s) = \pi^{-s/2}\Gamma(s/2)$. The \termino{completed Riemann zeta function}\index[zh]{Riemannzetahanshu@Riemann $\zeta$ 函数!wanbeiRiemannzetahanshu@完备 Riemann $\zeta$ 函数}\index[en]{riemann zeta function@Riemann zeta function!completed zeta function@completed zeta function} $\Lambda(s) = \zeta_\infty(s)\zeta(s)$ satisfies $\Lambda(s) = \Lambda(1 - s)$.
+\end{theorem}
+
+\begin{proof}
+    The constant term of $\theta$ prevents its Mellin integral from converging in any strip. Put $f(t) = (\theta(t) - 1)/2 = \sum_{n \geq 1}e^{-\pi n^2t}$. Then $f$ decays rapidly at $\infty$ and
+    \[
+        f(1/t) = \sqrt t\,f(t) + \frac{\sqrt t - 1}{2}.
+    \]
+    For $\Re(s) > 1/2$, termwise integration gives $Mf(s) = \pi^{-s}\Gamma(s)\zeta(2s) = \Lambda(2s)$. Substituting $t \mapsto 1/t$ in the integral from $0$ to $1$, we obtain
+    \[
+        \begin{aligned}
+            Mf(s) &= \int_1^\infty\bigl(f(1/t)t^{-s} + f(t)t^s\bigr)\frac{\dd t}{t}\\
+            &= \int_1^\infty f(t)\bigl(t^{1/2 - s} + t^s\bigr)\frac{\dd t}{t}
+            + \frac12\left(\frac{1}{s - 1/2} - \frac1s\right).
+        \end{aligned}
+    \]
+    The integral is entire and the right hand side is invariant under $s \mapsto 1/2 - s$. Hence $Mf$ has simple poles at $1/2$ and $0$ with residues $1/2$ and $-1/2$, respectively, and $Mf(s) = Mf(1/2 - s)$.
+\end{proof}
+
+\begin{remark}
+    Unique factorization gives the \termino{Euler product}\index[zh]{Eulerchengji@Euler 乘积}\index[en]{euler product@Euler product} $\zeta(s) = \prod_p(1 - p^{-s})^{-1}$ for $\Re(s) > 1$. Writing $\zeta_p(s) = (1 - p^{-s})^{-1}$ gives $\Lambda(s) = \prod_v\zeta_v(s)$ over all places of $\bbQ$. The \termino{Riemann hypothesis}\index[zh]{Riemannjiashe@Riemann 假设}\index[en]{riemann hypothesis@Riemann hypothesis} asserts that every nontrivial zero of $\zeta$ has real part $1/2$.
+\end{remark}
+
+\begin{corollary}\label{Cor:MF_zeta_even}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_zeta_even:1}.}}\par\nobreak
+    For $n \geq 1$,
+    \[
+        \zeta(2n) = (-1)^{n + 1}\frac{B_{2n}(2\pi)^{2n}}{2(2n)!}.
+    \]
+\end{corollary}
+
+\begin{proof}
+    Evaluate the functional equation at $2n$. Substitute $\zeta(1 - 2n) = -B_{2n}/(2n)$, $\Gamma(n) = (n - 1)!$ and
+    \[
+        \Gamma(1/2 - n) = \frac{(-1)^n 2^{2n}n!}{(2n)!}\sqrt\pi.
+    \]
+    The last identity follows by applying the recurrence $n$ times.
+\end{proof}
+
+\begin{remark}
+    An integer $m$ is \termino{critical}\index[zh]{Riemannzetahanshu@Riemann $\zeta$ 函数!linjiezhengshu@Riemann $\zeta$ 函数的临界整数}\index[en]{riemann zeta function@Riemann zeta function!critical integer@critical integer} for $\zeta$ if both $\zeta_\infty(s)$ and $\zeta_\infty(1 - s)$ are holomorphic at $m$. These are precisely the negative odd and positive even integers. The corresponding values lie in $\bbQ$ and $(2\pi i)^m\bbQ$, respectively. At $s = 2n + 1$ with $n \geq 1$, the pole of $\Gamma((1 - s)/2)$ cancels the zero of $\zeta(1 - s)$, so the functional equation involves $\zeta'(-2n)$. More generally, Deligne's conjecture relates critical values of motivic $L$-functions to periods.
+\end{remark}

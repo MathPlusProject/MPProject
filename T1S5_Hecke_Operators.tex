@@ -1,0 +1,409 @@
+% Modular forms for students, Section 3, pp. 27--42. Appendix A is used in the character decomposition and Appendix B in the discussion of invariant measures.
+\section{Hecke Operators}\label{Sec:MF_Hecke}
+
+\subsection{Double Coset Operators}\label{Sec:MF_double_cosets}
+
+Let $\Gamma_1,\Gamma_2$ be congruence subgroups and let $\alpha \in \GL_2(\bbQ)^+$. We use the \phantomsection\label{Use:Def:MF_GL_slash:1}\namelink{Def:MF_GL_slash}{slash operator on matrices of positive determinant}.
+
+\begin{lemma}\label{Lem:MF_cosets}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_cosets:1}.}}\par\nobreak
+    Put $\Gamma_3 = \alpha^{-1}\Gamma_1\alpha \cap \Gamma_2$. Then $\Gamma_3$ is a congruence subgroup and the map
+    \[
+        \Gamma_3\backslash\Gamma_2 \longrightarrow \Gamma_1\backslash\Gamma_1\alpha\Gamma_2,
+        \qquad \Gamma_3\gamma \longmapsto \Gamma_1\alpha\gamma
+    \]
+    is a bijection. In particular, the set on the right is finite.
+\end{lemma}
+
+\begin{proof}
+    Choose $N$ with $\Gamma(N) \subseteq \Gamma_1 \cap \Gamma_2$ and $M > 0$ integral such that $M\alpha$ and $M\alpha^{-1}$ are integral. For $\gamma = \Id + NM^2 A \in \Gamma(NM^2)$ we have
+    \[
+        \alpha\gamma\alpha^{-1} = \Id + N(M\alpha)A(M\alpha^{-1}) \in \Gamma(N).
+    \]
+    Thus $\Gamma(NM^2) \subseteq \Gamma_3$. Every coset on the right has the indicated form, and $\Gamma_1\alpha\gamma = \Gamma_1\alpha\gamma'$ if and only if $\gamma(\gamma')^{-1} \in \Gamma_3$.
+\end{proof}
+
+\begin{thmdef}[Double Coset Operator]\label{Def:MF_double_coset}
+    Write $\Gamma_1\alpha\Gamma_2 = \bigsqcup_j\Gamma_1\beta_j$. The \termino{double coset operator}\index[zh]{shuangpeijisuanzi@双陪集算子}\index[en]{double coset operator@double coset operator}
+    \[
+        \calM_k(\Gamma_1) \longrightarrow \calM_k(\Gamma_2), \qquad
+        f \longmapsto f|_k[\Gamma_1\alpha\Gamma_2] \defeq \sum_j f|_k\beta_j
+    \]
+    is well-defined and linear, and takes cusp forms to cusp forms.
+\end{thmdef}
+
+\begin{proof}
+    Left multiplication of $\beta_j$ by an element of $\Gamma_1$ leaves $f|_k\beta_j$ unchanged. Right multiplication by an element of $\Gamma_2$ permutes the cosets, so the sum satisfies the required transformation law. For every $\delta \in \SL_2(\bbZ)$, the functions $f|_k(\beta_j\delta)$ are holomorphic at $\infty$ by \phantomsection\label{Use:Lem:MF_rational_cusps:1}\lemref{Lem:MF_rational_cusps}, and vanish there if $f$ is cuspidal.
+\end{proof}
+
+\begin{example}
+    For $\alpha = \Id$ and $\Gamma_2 \subseteq \Gamma_1$ the operator is the natural inclusion. For $\Gamma_1 \subseteq \Gamma_2$ and $\alpha = \Id$ it is the \termino{trace map}\index[zh]{moxingshi@模形式!moxingshidejiyingshe@模形式的迹映射}\index[en]{modular forms@modular forms!trace map@trace map} $f \mapsto \sum_{\gamma \in \Gamma_1\backslash\Gamma_2}f|_k\gamma$. For $\Gamma_2 = \alpha^{-1}\Gamma_1\alpha$ it is $f \mapsto f|_k\alpha$. In general, first apply $|_k\alpha$, then restrict the transformation law to $\Gamma_3$, and finally take the trace to $\Gamma_2$. One may first pass to $\Gamma_4 = \alpha\Gamma_3\alpha^{-1} \subseteq \Gamma_1$ so that both groups in the change of variable are congruence subgroups.
+\end{example}
+
+\begin{remark}[Geometric Interpretation]
+    A \termino{correspondence}\index[zh]{Riemannmianzhijiandeduiying@Riemann 面之间的对应}\index[en]{correspondence of Riemann surfaces@correspondence of Riemann surfaces} from $X_2$ to $X_1$ consists of nonconstant holomorphic maps $X_2 \xleftarrow{\varphi} X_3 \xrightarrow{\psi} X_1$ of compact Riemann surfaces. On a simply connected open set $U$ disjoint from the branch values of $\varphi$, let $s_j$ be its inverse branches. For a differential $\omega$ on $X_1$ put
+    \[
+        (\varphi_*\psi^*\omega)|_U = \sum_j(\psi \circ s_j)^*\omega.
+    \]
+    Suppose $-\Id \in \Gamma_1 \cap \Gamma_2$ and $k$ is even. Take $X_i = X(\Gamma_i)$ and
+    \[
+        \begin{tikzcd}
+            & X(\Gamma_3) \arrow[dl,"\varphi"'] \arrow[dr,"\psi"] & \\
+            X(\Gamma_2) & & X(\Gamma_1).
+        \end{tikzcd}
+        \qquad
+        \begin{aligned}
+            \varphi(\Gamma_3 z) &= \Gamma_2 z,\\
+            \psi(\Gamma_3 z) &= \Gamma_1\alpha z.
+        \end{aligned}
+    \]
+    For $\Gamma_2 = \bigsqcup_j\Gamma_3\gamma_j$, the branches over a generic point send $z$ to $\beta_j z$ with $\beta_j = \alpha\gamma_j$. Since $\dd(\beta_j z) = \det(\beta_j)j(\beta_j,z)^{-2}\dd z$, their sum is
+    \[
+        \sum_j f(\beta_j z)\bigl(\dd(\beta_j z)\bigr)^{k/2} = \left(\sum_j f|_k\beta_j\right)(z)(\dd z)^{k/2}.
+    \]
+\end{remark}
+
+\subsection{Diamond Operators and Characters}\label{Sec:MF_diamond}
+
+\begin{definition}\label{Def:MF_diamond}
+    Fix $N \geq 1$ and put $A = (\bbZ/N\bbZ)^\times$. For $d \in A$ choose $\delta_d \in \Gamma_0(N)$ with lower right entry congruent to $d$ modulo $N$. The \termino{diamond operator}\index[zh]{lingxingsuanzi@菱形算子}\index[en]{diamond operator@diamond operator} is
+    \[
+        \langle d\rangle : \calM_k(\Gamma_1(N)) \longrightarrow \calM_k(\Gamma_1(N)), \qquad f \longmapsto f|_k\delta_d.
+    \]
+\end{definition}
+
+The map $\Gamma_0(N) \to A$ given by the lower right entry is surjective with kernel $\Gamma_1(N)$. Thus $\delta_d$ normalizes $\Gamma_1(N)$, the operator is independent of the lift, and $\langle d\rangle\langle e\rangle = \langle de\rangle$. This gives actions of $A$ on both modular forms and cusp forms.
+
+\begin{lemma}\label{Lem:MF_character_projectors}
+    For a finite abelian group $A$, its \termino{Pontryagin dual}\index[zh]{Pontryaginduiouqun@Pontryagin 对偶群}\index[en]{pontryagin dual@Pontryagin dual} $\widehat A = \Hom(A,S^1)$ is noncanonically isomorphic to $A$. If $A$ acts linearly on a finite-dimensional complex vector space $V$, then
+    \[
+        V = \bigoplus_{\chi \in \widehat A}V_\chi, \qquad V_\chi = \{v \in V \mid av = \chi(a)v \text{ for all } a \in A\}.
+    \]
+\end{lemma}
+
+\begin{proof}
+    Decompose $A$ into cyclic groups. A character of a cyclic group of order $d$ is determined by the image of a generator, which may be any $d$-th root of unity. This proves the first assertion and shows that characters separate points. Put
+    \[
+        P_\chi v = \frac{1}{|A|}\sum_{a \in A}\chi(a)^{-1}av.
+    \]
+    Changing variables gives $bP_\chi v = \chi(b)P_\chi v$. On $V_\psi$ the operator acts by the average of $\chi^{-1}\psi$. The sum of a nontrivial character is zero, since translating it by an element on which its value differs from $1$ multiplies the sum by that value. Thus $P_\chi P_\psi = 0$ for $\chi \neq \psi$ and $P_\chi$ is the identity on $V_\chi$. Applying the same argument to $\widehat A$ gives $\sum_\chi P_\chi = \Id$.
+\end{proof}
+
+\begin{definition}
+    For $\chi \in \widehat A$ the space of \termino{modular forms with character $\chi$}\index[zh]{moxingshi@模形式!daitezhengbiaodemoxingshi@带特征标的模形式}\index[en]{modular forms@modular forms!with character@with character} is
+    \[
+        \calM_k(N,\chi) = \{f \in \calM_k(\Gamma_1(N)) \mid \langle d\rangle f = \chi(d)f \text{ for all } d \in A\}.
+    \]
+    Put $\calS_k(N,\chi) = \calM_k(N,\chi) \cap \calS_k(\Gamma_1(N))$. For the trivial character these are the spaces for $\Gamma_0(N)$.
+\end{definition}
+
+The preceding lemma gives
+\[
+    \calM_k(\Gamma_1(N)) = \bigoplus_{\chi \in \widehat A}\calM_k(N,\chi), \qquad
+    \calS_k(\Gamma_1(N)) = \bigoplus_{\chi \in \widehat A}\calS_k(N,\chi).
+\]
+For an integer $n$ prime to $N$, write $\chi(n)$ and $\langle n\rangle$ for the values at its residue class. Set both equal to zero if $(n,N) > 1$. These extensions are completely multiplicative.
+
+\subsection{Hecke Operators and Fourier Coefficients}\label{Sec:MF_Hecke_coefficients}
+
+\begin{definition}\label{Def:MF_Hecke_prime}
+    Put $\Gamma = \Gamma_1(N)$. For a prime $p$ and $\alpha = \begin{pmatrix}1 & 0\\0 & p\end{pmatrix}$ the \termino{Hecke operator}\index[zh]{Heckesuanzi@Hecke 算子}\index[en]{hecke operator@Hecke operator} $T_p$ on $\calM_k(\Gamma)$ is given by
+    \[
+        T_p f \defeq p^{k/2 - 1} f|_k[\Gamma\alpha\Gamma].
+    \]
+    It preserves $\calS_k(\Gamma)$.
+\end{definition}
+
+\begin{lemma}\label{Lem:MF_Hecke_reps}
+    We have
+    \[
+        T_p f = p^{k/2 - 1}\left(\sum_{j = 0}^{p - 1} f|_k\begin{pmatrix}1 & j\\0 & p\end{pmatrix}
+        + (\langle p\rangle f)|_k\begin{pmatrix}p & 0\\0 & 1\end{pmatrix}\right).
+    \]
+    In particular, the last summand vanishes if $p \mid N$.
+\end{lemma}
+
+\begin{proof}
+    By \phantomsection\label{Use:Lem:MF_cosets:1}\lemref{Lem:MF_cosets}, we need representatives for $H\backslash\Gamma$, where
+    \[
+        H = \alpha^{-1}\Gamma\alpha \cap \Gamma = \left\{\begin{pmatrix}a & b\\c & d\end{pmatrix} \in \Gamma \;\middle|\; p \mid b\right\}.
+    \]
+    Indeed, conjugation by $\alpha$ replaces $b,c$ by $b/p,pc$. If $p \nmid a$, there is a unique $j$ modulo $p$ with $b - aj \equiv 0 \pmod p$, so the matrix belongs to $HT^j$. This exhausts $\Gamma$ when $p \mid N$.
+
+    If $p \nmid N$, choose $r,s$ with $rp - sN = 1$. The remaining matrices have $p \mid a$ and belong to $H\beta$ with $\beta = \begin{pmatrix}rp & s\\N & 1\end{pmatrix}$, since the upper right entry after multiplication by $\beta^{-1}$ is $-as + brp$. Finally,
+    \[
+        \alpha T^j = \begin{pmatrix}1 & j\\0 & p\end{pmatrix}, \qquad
+        \alpha\beta = \begin{pmatrix}r & s\\N & p\end{pmatrix}\begin{pmatrix}p & 0\\0 & 1\end{pmatrix}.
+    \]
+    The first factor in the last product represents $\langle p\rangle$.
+\end{proof}
+
+Write $f(z) = \sum_{n \geq 0}a_n(f)q^n$, with $q = e^{2\pi iz}$, and put $a_t(f) = 0$ for $t \notin \bbZ_{\geq 0}$.
+
+\begin{proposition}\label{Prop:MF_Tp_coefficients}
+    For $m \geq 0$,
+    \[
+        a_m(T_p f) = a_{mp}(f) + p^{k - 1}a_{m/p}(\langle p\rangle f).
+    \]
+    For $f \in \calM_k(N,\chi)$ the second term is $\chi(p)p^{k - 1}a_{m/p}(f)$.
+\end{proposition}
+
+\begin{proof}
+    The preceding representatives give
+    \[
+        (T_p f)(z) = \frac1p\sum_{j = 0}^{p - 1}f\left(\frac{z + j}{p}\right) + p^{k - 1}(\langle p\rangle f)(pz).
+    \]
+    In the first sum the average of $e^{2\pi inj/p}$ over $j$ is $1$ if $p \mid n$ and $0$ otherwise. Thus the first sum contributes $\sum_{m \geq 0}a_{mp}(f)q^m$.
+\end{proof}
+
+\begin{proposition}\label{Prop:MF_Hecke_commute}
+    The operators $T_p$ commute with the diamond operators and with one another.
+\end{proposition}
+
+\begin{proof}
+    Write $\Gamma' = \Gamma_0(N)$. We first show that $\Gamma'\alpha\Gamma' = \Gamma\alpha\Gamma'$. For each $d \in A$ choose $D \equiv d \pmod N$ prime to $pN$, and take $a,b$ with $aD - bpN = 1$. The matrices $\delta_d = \begin{pmatrix}a & b\\pN & D\end{pmatrix}$ represent $\Gamma\backslash\Gamma'$ and $\alpha^{-1}\delta_d\alpha \in \Gamma'$, proving the equality. In $\Gamma\alpha\Gamma'$ the elements of $\Gamma\alpha\Gamma$ are precisely those congruent to $\begin{pmatrix}1 & *\\0 & p\end{pmatrix}$ modulo $N$. Indeed, reducing $\gamma_1\alpha\gamma_2$ modulo $N$ shows that its upper left entry is $1$ modulo $N$ exactly when $\gamma_2 \in \Gamma$.
+
+    Thus $\delta\alpha\delta^{-1} \in \Gamma\alpha\Gamma$ for $\delta \in \Gamma'$. Since $\delta$ normalizes $\Gamma$, conjugating a system of representatives $\beta_j$ by $\delta$ gives another one. Hence
+    \[
+        \left(\sum_j f|_k(\delta\beta_j\delta^{-1})\right)|_k\delta = \sum_j(f|_k\delta)|_k\beta_j.
+    \]
+    This proves commutation with $\langle d\rangle$, so $T_p$ preserves each character space.
+
+    It suffices to compare $T_pT_\ell$ and $T_\ell T_p$ on $\calM_k(N,\chi)$ for distinct primes $p,\ell$. Put $c_p = \chi(p)p^{k - 1}$ and $a_m = a_m(f)$. Two applications of the coefficient formula give
+    \[
+        a_m(T_pT_\ell f) = a_{mp\ell} + c_\ell a_{mp/\ell} + c_p a_{m\ell/p} + c_pc_\ell a_{m/(p\ell)},
+    \]
+    which is symmetric in $p,\ell$.
+\end{proof}
+
+\begin{definition}
+    For all $n \geq 1$ define the operators $T_n$ by the relations
+    \[
+        \begin{aligned}
+            T_1 &= \Id,\\
+            T_{p^r} &= T_pT_{p^{r - 1}} - p^{k - 1}\langle p\rangle T_{p^{r - 2}} && (r \geq 2),\\
+            T_{mn} &= T_mT_n && ((m,n) = 1).
+        \end{aligned}
+    \]
+    These operators commute with each other and with all diamond operators.
+\end{definition}
+
+\begin{remarkstar}
+    Multiplying the generating series for $T_{p^r}$ by the quadratic polynomial given by the recurrence yields the formal identity
+    \[
+        \sum_{n \geq 1} T_n n^{-s} = \prod_p\left(1 - T_p p^{-s} + \langle p\rangle p^{k - 1 - 2s}\right)^{-1}.
+    \]
+\end{remarkstar}
+
+\begin{proposition}\label{Prop:MF_Tn_coefficients}
+    For $n \geq 1$, $m \geq 0$ and $f \in \calM_k(\Gamma_1(N))$ we have
+    \[
+        a_m(T_n f) = \sum_{d \mid (m,n)}d^{k - 1}a_{mn/d^2}(\langle d\rangle f).
+    \]
+    In particular, if $f \in \calM_k(N,\chi)$, then
+    \[
+        a_m(T_n f) = \sum_{d \mid (m,n)}\chi(d)d^{k - 1}a_{mn/d^2}(f).
+    \]
+\end{proposition}
+
+\begin{proof}
+    By the character decomposition it suffices to prove the second formula. Fix $p$, put $c = \chi(p)p^{k - 1}$ and $A_r(m) = a_m(T_{p^r}f)$. For $m$ nonintegral set $A_r(m) = 0$. The cases $r = 0,1$ are known. For $r \geq 2$,
+    \[
+        A_r(m) = A_{r - 1}(mp) + cA_{r - 1}(m/p) - cA_{r - 2}(m).
+    \]
+    In the expansion of $A_{r - 1}(mp)$, the terms with $d = p^j$, $j \geq 1$, sum to $cA_{r - 2}(m)$ by replacing $j$ by $j - 1$. The term $d = 1$ is $a_{mp^r}(f)$. The middle summand now supplies exactly the divisors $p^j \mid (m,p^r)$ with $j \geq 1$. This proves the prime power case, including $m = 0$.
+
+    For $(u,v) = 1$, apply the formula successively to $T_uT_v f$. If $d \mid (m,u)$ then $(mu/d^2,v) = (m,v)$. The products $de$, with $e \mid (m,v)$, run through the divisors of $(m,uv)$ exactly once.
+\end{proof}
+
+\begin{definition}
+    A nonzero $f \in \calS_k(N,\chi)$ which is an eigenvector for every $T_n$ is a \termino{Hecke eigenform}\index[zh]{Hecketezhengmoxingshi@Hecke 特征模形式}\index[en]{hecke eigenform@Hecke eigenform}. It is \termino{normalized} if $a_1(f) = 1$.
+\end{definition}
+
+\begin{proposition}\label{Prop:MF_eigenform_Euler}
+    Every Hecke eigenform can be normalized. For a normalized form $f$ put $a_n = a_n(f)$. Then $T_n f = a_n f$ and the \termino{$L$-function of $f$}\index[zh]{Lhanshu@$L$ 函数!moxingshideLhanshu@模形式的 $L$ 函数}\index[en]{l function@$L$-function!of a modular form@of a modular form} has the Euler product
+    \[
+        L(s,f) \defeq \sum_{n \geq 1}a_n n^{-s}
+        = \prod_p\left(1 - a_p p^{-s} + \chi(p)p^{k - 1 - 2s}\right)^{-1}
+    \]
+    for $\Re(s)$ sufficiently large.
+\end{proposition}
+
+\begin{proof}
+    If $T_n f = \lambda_n f$, then $\lambda_n a_1(f) = a_1(T_n f) = a_n(f)$. If $a_1(f) = 0$, all the coefficients vanish since $f$ is cuspidal. Thus we may scale $f$ so that $a_1(f) = 1$. Applying the operator identities to $f$ gives
+    \[
+        a_{mn} = a_ma_n \quad ((m,n) = 1), \qquad
+        a_{p^r} = a_p a_{p^{r - 1}} - \chi(p)p^{k - 1}a_{p^{r - 2}} \quad (r \geq 2).
+    \]
+    These relations give the Euler product, and conversely follow by expanding its factors. Polynomial growth of the Fourier coefficients gives absolute convergence in a right half-plane.
+\end{proof}
+
+\begin{example}
+    The space $\calS_{12}(\SL_2(\bbZ))$ is one-dimensional and $\Delta_{\mathrm{norm}}$ has first coefficient $1$. Thus $T_n\Delta_{\mathrm{norm}} = \tau(n)\Delta_{\mathrm{norm}}$. Taking $k = 12$ and $\chi = 1$ in the two relations proves the multiplicativity and the prime power recurrence in \phantomsection\label{Use:Prop:MF_tau_relations:1}\propref{Prop:MF_tau_relations}.
+\end{example}
+
+\begin{remark}[Hecke Algebras]
+    \index[zh]{Heckedaishu@Hecke 代数}\index[en]{hecke algebra@Hecke algebra}
+    For $\alpha = \begin{pmatrix}a & b\\c & d\end{pmatrix} \in M_2(\bbZ)$ of positive determinant with $N \mid c$, impose $a \equiv 1 \pmod N$ to define $\Delta_1(N)$, or $(a,N) = 1$ to define $\Delta_0(N)$. For $i = 0,1$ put $\Delta' = \Delta_i(N)$ and $\Gamma' = \Gamma_i(N)$. The \termino{Hecke algebra} $R(\Delta',\Gamma')$ is the free abelian group on the double cosets $[\alpha] \in \Gamma'\backslash\Delta'/\Gamma'$, with basis elements $T_{[\alpha]}$. Write
+    \[
+        \Gamma'\alpha\Gamma' = \bigsqcup_j\Gamma'\alpha_j, \qquad
+        \Gamma'\beta\Gamma' = \bigsqcup_\ell\Gamma'\beta_\ell.
+    \]
+    The product is defined by counting the occurrences of a fixed coset in the products of representatives,
+    \[
+        T_{[\alpha]}T_{[\beta]} = \sum_{[\gamma]}m(\alpha,\beta\,;\gamma)T_{[\gamma]}, \qquad
+        m(\alpha,\beta\,;\gamma) = \#\{(j,\ell) \mid \Gamma'\alpha_j\beta_\ell = \Gamma'\gamma\}.
+    \]
+    The counts are independent of the choices, only finitely many are nonzero and the unit is $T_{[\Id]}$. The double coset operators give a right action on modular forms.
+
+    The lecture quotes the identification of the two algebras induced by $\Delta_1(N) \hookrightarrow \Delta_0(N)$. The modified transpose $\begin{pmatrix}a & b\\Nc & d\end{pmatrix} \mapsto \begin{pmatrix}a & c\\Nb & d\end{pmatrix}$ reverses products and fixes the double cosets for $\Gamma_0(N)$, giving commutativity. With the weight-$k$ normalization the operator $T_n$ is represented by
+    \[
+        n^{k/2 - 1}\sum_{\substack{[\alpha] \in \Gamma_0(N)\backslash\Delta_0(N)/\Gamma_0(N)\\\det(\alpha) = n}} T_{[\alpha]}
+    \]
+    after extension of scalars to $\bbC$.
+\end{remark}
+
+\subsection{Invariant Measure on the Upper Half-Plane}\label{Sec:MF_measure}
+
+\begin{lemma}
+    The action of $G = \SL_2(\bbR)$ on $\calH$ is continuous and transitive, with stabilizer $K = \mathrm{SO}_2(\bbR)$ at $i$. The map $gK \mapsto gi$ is a homeomorphism $G/K \to \calH$.
+\end{lemma}
+
+\begin{proof}
+    For $z = x + iy$ put
+    \[
+        n(x) = \begin{pmatrix}1 & x\\0 & 1\end{pmatrix}, \qquad
+        a(y) = \begin{pmatrix}\sqrt y & 0\\0 & 1/\sqrt y\end{pmatrix}.
+    \]
+    Then $n(x)a(y)i = z$. If $\begin{pmatrix}a & b\\c & d\end{pmatrix}i = i$, then $a = d$, $b = -c$ and $a^2 + b^2 = 1$. Thus the stabilizer is $K$ and $z \mapsto n(x)a(y)K$ is a continuous inverse.
+\end{proof}
+
+\begin{corollary}[Iwasawa Decomposition]\label{Cor:MF_Iwasawa}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_Iwasawa:1}.}}\par\nobreak
+    \index[zh]{Iwasawafenjie@Iwasawa 分解}\index[en]{iwasawa decomposition@Iwasawa decomposition}
+    Every $g \in G$ has a unique expression
+    \[
+        g = n(x)a(y)\begin{pmatrix}\cos\theta & \sin\theta\\-\sin\theta & \cos\theta\end{pmatrix},
+        \qquad x \in \bbR,\quad y > 0,\quad 0 \leq \theta < 2\pi.
+    \]
+\end{corollary}
+
+\begin{proof}
+    Write $gi = x + iy$. Then $(n(x)a(y))^{-1}g$ fixes $i$, and its entries determine $\theta$ uniquely in the given interval.
+\end{proof}
+
+\begin{proposition}\label{Prop:MF_hyperbolic_measure}
+    The \termino{hyperbolic area measure}\index[zh]{shuangqumianjicedu@双曲面积测度}\index[en]{hyperbolic area measure@hyperbolic area measure} $\dd\mu(z) = \dd x\,\dd y/y^2$ is $G$-invariant. The standard fundamental domain $\calD$ for $\SL_2(\bbZ)$ has area $\pi/3$.
+\end{proposition}
+
+\begin{proof}
+    The real Jacobian of $z \mapsto gz$ is $|j(g,z)|^{-4}$ and $\Im(gz) = y/|j(g,z)|^2$, so the factors cancel. For $\calD = \{z \in \calH \mid |\Re(z)| \leq 1/2,\ |z| \geq 1\}$ we get
+    \[
+        \mu(\calD) = \int_{-1/2}^{1/2}\int_{\sqrt{1 - x^2}}^\infty \frac{\dd y\,\dd x}{y^2}
+        = \int_{-1/2}^{1/2}\frac{\dd x}{\sqrt{1 - x^2}} = \frac{\pi}{3}.
+    \]
+\end{proof}
+
+\subsubsection{Haar Measure and Quotients}
+
+\begin{definition}
+    Let $G$ be a locally compact Hausdorff group. A \termino{left Haar measure}\index[zh]{Haarcedu@Haar 测度!zuoHaarcedu@左 Haar 测度}\index[en]{haar measure@Haar measure!left@left Haar measure} $\mu_G$ is a left invariant regular Borel measure, finite on compact sets and positive on nonempty open sets. Such a measure exists and is unique up to a positive scalar. Since $X \mapsto \mu_G(Xg)$ is again left invariant, there is a \termino{modulus character}\index[zh]{motezhengbiao@模特征标}\index[en]{modulus character@modulus character} $\delta_G : G \to \bbR_{>0}$ given by
+    \[
+        \mu_G(Xg) = \delta_G(g)^{-1}\mu_G(X).
+    \]
+    The group is \termino{unimodular}\index[zh]{danmoqun@单模群}\index[en]{unimodular group@unimodular group} if $\delta_G = 1$. Abelian groups are unimodular, as are compact groups by taking $X = G$.
+\end{definition}
+
+Successive right translations give $\delta_G(gh) = \delta_G(g)\delta_G(h)$. Thus $\delta_G\,\dd\mu_G$ is right invariant. For $f \in C_c(G)$,
+\[
+    \int_G f(gh)\,\dd\mu_G(g) = \delta_G(h)\int_G f(g)\,\dd\mu_G(g), \qquad
+    \int_G f(g^{-1})\,\dd\mu_G(g) = \int_G f(g)\delta_G(g)\,\dd\mu_G(g).
+\]
+For the second identity, inversion sends left Haar measure to right Haar measure. The proportionality factor is positive and its square is $1$ by applying inversion twice.
+
+\begin{theorem}\label{Thm:MF_quotient_measure}
+    Let $H$ be a closed subgroup of $G$. A nonzero $G$-invariant Radon measure on $G/H$ exists if and only if $\delta_G|_H = \delta_H$.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+    Put $Pf(gH) = \int_H f(gh)\,\dd\mu_H(h)$. Given such a measure $\nu$, integrating $Pf$ over $G/H$ gives a left Haar integral on $G$. After normalization,
+    \[
+        \int_G f(g)\,\dd\mu_G(g) = \int_{G/H}\int_H f(gh)\,\dd\mu_H(h)\,\dd\nu(gH).
+    \]
+    Replacing $f(g)$ by $f(gh_1)$ for $h_1 \in H$ multiplies the left side by $\delta_G(h_1)$ and the right side by $\delta_H(h_1)$.
+
+    Conversely, $P : C_c(G) \to C_c(G/H)$ is onto. Indeed, for $F \in C_c(G/H)$ choose $u \in C_c(G)$ nonnegative with $Pu > 0$ on $\Supp(F)$, using finitely many translates of a function positive near the identity. Then $u(g)F(gH)/Pu(gH)$, extended by zero where $Pu = 0$, maps to $F$. When $\delta_G|_H = \delta_H$, right translation and inversion on $H$ give
+    \[
+        \int_G Pf(gH)f_1(g)\,\dd\mu_G(g) = \int_G f(g)Pf_1(gH)\,\dd\mu_G(g).
+    \]
+    Taking $Pf_1 = 1$ on the image of $\Supp(f)$ shows that $\int_G f\,\dd\mu_G$ vanishes if $Pf = 0$. Thus the integral descends to a positive $G$-invariant functional on $C_c(G/H)$, giving the desired measure.
+\end{proof}
+
+\begin{example}
+    In the \phantomsection\label{Use:Cor:MF_Iwasawa:1}\namelink{Cor:MF_Iwasawa}{Iwasawa decomposition} of $\SL_2(\bbR)$, $\dd\theta\,\dd x\,\dd y/y^2$ is both a left and a right Haar measure. The subgroup $\mathrm{SO}_2(\bbR)$ is compact. Both modulus characters are trivial, and integration over the angular variable recovers the invariant measure on $\calH$ up to a constant.
+\end{example}
+
+\subsection{Adjoints of Hecke Operators}\label{Sec:MF_adjoints}
+
+Let $\Gamma$ be a congruence subgroup. For a bounded continuous $\Gamma$-invariant function $\varphi$ on $\calH$, define
+\[
+    \int_{X(\Gamma)}\varphi\,\dd\mu \defeq \int_{\calD_\Gamma}\varphi(z)\,\dd\mu(z),
+\]
+where $\calD_\Gamma$ is a fundamental domain. The cusps and the boundaries of the usual domains have measure zero. Cutting one domain into its intersections with translates of another proves independence of the domain by invariance of the measure and of $\varphi$.
+
+Write $\SL_2(\bbZ) = \bigsqcup_j\{\pm\Id\}\Gamma\alpha_j$. We may take the union of the $\alpha_j\calD$, up to boundary identifications. Thus
+\[
+    \int_{X(\Gamma)}\varphi\,\dd\mu = \sum_j\int_{\calD}\varphi(\alpha_j z)\,\dd\mu(z), \qquad
+    V_\Gamma \defeq \int_{X(\Gamma)}\dd\mu = [\SL_2(\bbZ):\{\pm\Id\}\Gamma]\frac{\pi}{3}.
+\]
+In particular, $V_{\Gamma_1} = [\{\pm\Id\}\Gamma_2:\{\pm\Id\}\Gamma_1]V_{\Gamma_2}$ if $\Gamma_1 \subseteq \Gamma_2$.
+
+\begin{lemma}
+    If $f,g \in \calM_k(\Gamma)$ and at least one of them is cuspidal, then $f(z)\overline{g(z)}y^k$ is continuous, bounded and $\Gamma$-invariant.
+\end{lemma}
+
+\begin{proof}
+    The two factors of automorphy cancel $|j(\gamma,z)|^{-2k}$ from $\Im(\gamma z)^k$. On $\alpha_j\calD$ it suffices to bound $(f|_k\alpha_j)(z)\overline{(g|_k\alpha_j)(z)}y^k$ on $\calD$. As $y \to \infty$ one factor decays exponentially and the other remains bounded. The part of $\calD$ of bounded height is compact.
+\end{proof}
+
+\begin{definition}\label{Def:MF_Petersson}
+    For $f,g$ as above set
+    \[
+        \langle f,g\rangle_\Gamma \defeq \frac{1}{V_\Gamma}\int_{X(\Gamma)} f(z)\overline{g(z)}y^k\,\dd\mu(z).
+    \]
+    On $\calS_k(\Gamma)$ this is the \termino{Petersson inner product}\index[zh]{Peterssonneiji@Petersson 内积}\index[en]{petersson inner product@Petersson inner product}. It is positive definite since a nonzero cusp form is nonzero on an open set.
+\end{definition}
+
+Every linear operator $T$ on $\calS_k(\Gamma)$ has a unique \termino{adjoint}\index[zh]{bansuisuanzi@伴随算子}\index[en]{adjoint operator@adjoint operator} $T^*$ satisfying $\langle Tf,g\rangle_\Gamma = \langle f,T^*g\rangle_\Gamma$. An operator is normal if $TT^* = T^*T$. A normal operator on a finite-dimensional Hermitian space admits an orthonormal basis of eigenvectors.
+
+\begin{proposition}\label{Prop:MF_Eisenstein_orthogonal}
+    Let $\Gamma = \SL_2(\bbZ)$ and $k \geq 4$ be even. Then $\langle f,E_k\rangle_\Gamma = 0$ for every $f \in \calS_k(\Gamma)$.
+\end{proposition}
+
+\begin{proof}
+    The bottom row identifies $\Gamma_\infty\backslash\Gamma$ with primitive pairs $(c,d)$ modulo simultaneous sign. Extracting the positive greatest common divisor from the lattice sum and pairing opposite vectors gives
+    \[
+        G_k(z) = 2\zeta(k)\sum_{\gamma \in \Gamma_\infty\backslash\Gamma}j(\gamma,z)^{-k}, \qquad
+        E_k(z) = \sum_{\gamma \in \Gamma_\infty\backslash\Gamma}j(\gamma,z)^{-k}.
+    \]
+    Since $f(\gamma z)\Im(\gamma z)^k = f(z)\overline{j(\gamma,z)}^{-k}y^k$, a change of variable in each summand unfolds the domain to the strip $\Gamma_\infty\backslash\calH$,
+    \[
+        \begin{aligned}
+            V_\Gamma\langle f,E_k\rangle_\Gamma
+            &= \sum_{\gamma \in \Gamma_\infty\backslash\Gamma}\int_{\gamma\calD} f(z)y^k\,\dd\mu(z)\\
+            &= \int_0^\infty\left(\int_0^1 f(x + iy)\,\dd x\right)y^{k - 2}\,\dd y = 0.
+        \end{aligned}
+    \]
+    Indeed, $|f(z)|y^{k/2}$ is bounded by invariance and cuspidality, so the absolute integral near $0$ is bounded by a constant times $\int_0^1 y^{k/2 - 2}\,\dd y$. At $\infty$ we have exponential decay. The inner integral is the constant Fourier coefficient of $f$.
+\end{proof}
+
+\begin{remark}[Eisenstein Series at the Cusps]
+    For a normal congruence subgroup $\Gamma$, the lecture considers the series
+    \[
+        E_k^\delta(z) = \sum_{\gamma \in \Gamma_\infty\backslash\Gamma\delta}j(\gamma,z)^{-k}, \qquad \delta \in \SL_2(\bbZ), \quad k \geq 3.
+    \]
+    % 待查：原讲义第 42 页式 (3.8) 后用 Gamma(delta infinity) 标记尖点。按右作用需核对 delta 与其逆的方向。奇权时还须核对稳定子中的符号及非正则尖点。
+    The \termino{Eisenstein subspace}\index[zh]{Eisensteinzikongjian@Eisenstein 子空间}\index[en]{eisenstein subspace@Eisenstein subspace} $\mathrm{Eis}_k(\Gamma)$ is spanned by the Eisenstein series attached to the cusps. The lecture states the orthogonal decomposition
+    \[
+        \calM_k(\Gamma) = \calS_k(\Gamma) \oplus \mathrm{Eis}_k(\Gamma).
+    \]
+    Orthogonality here means that every cusp form pairs to zero with every Eisenstein series.
+\end{remark}

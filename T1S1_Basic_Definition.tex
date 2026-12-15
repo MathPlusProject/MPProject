@@ -1,31 +1,34 @@
 \section{Basic Definition}
 
-\subsection{Action on the extended complex plane}\label{Sec:MF_action}
-$\GL_2(\bbC)$ acts on $\widehat{\bbC}$. For $g = \begin{pmatrix}a & b\\ c & d\end{pmatrix}$ and $z \in \widehat{\bbC}$,
+\subsection{Möbius transformation}\label{Sec:MF_action}
+{\small\normalfont\textit{Cited on: \pageref{Use:Sec:MF_action:1}.}}\par\nobreak
+For $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \GL_2(\bbC)$, the associated \termino{Möbius transformation}\index[en]{Mobius transformation@Möbius transformation}\index[zh]{Mobius bianhuan@Möbius 变换} on $\widehat{\bbC}$ is given by
 \[
-    gz \defeq g \cdot z = \begin{cases}
+    \gamma z \defeq \gamma \cdot z = \begin{cases}
         \dfrac{az + b}{cz + d}, & z \in \bbC, \ cz + d \ne 0, \\[5pt]
         \infty, & z \in \bbC, \ cz + d = 0, \\
         \infty, & z = \infty, \ c = 0, \\
         \dfrac ac, & z = \infty, \ c \ne 0.
-    \end{cases}
+    \end{cases}.
 \]
+The center of $\GL_2(\bbC)$ is
 \[
-    Z(\GL_2(\bbC)) = \left\{\begin{pmatrix}a & 0\\ 0 & a\end{pmatrix} : a \in \bbC^\times\right\}.
+    Z(\GL_2(\bbC)) = \left\{\begin{pmatrix}a & 0\\ 0 & a\end{pmatrix} \;\middle|\; a \in \bbC^\times\right\}.
 \]
+we denote the upper half-plane by
 \[
-    \calH = \{z \in \bbC : \Im(z) > 0\}, \qquad\text{upper half-plane}.
+    \calH = \{z \in \bbC \mid \Im(z) > 0\}.
 \]
 
-\begin{proposition}\label{Prop:MF_imaginary_part}
-    Let $g \in \GL_2(\bbR)$ and $z \in \bbC$. If $cz + d \ne 0$, then
+\begin{proposition}\label{Prop:MF_imaginary_part}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_imaginary_part:2}, \pageref{Use:Prop:MF_imaginary_part:1}.}}\par\nobreak
+    Let $\gamma \in \GL_2(\bbR)$ and $z \in \bbC$. If $cz + d \ne 0$, then
     \[
-        \Im(gz) = \frac{\det(g)}{|cz + d|^2}\Im(z).
+        \Im(\gamma z) = \frac{\det(\gamma)}{|cz + d|^2}\Im(z).
     \]
 \end{proposition}
 \begin{proof}
     \begin{align*}
-        \Im(gz)
+        \Im(\gamma z)
         &= \Im\left(\frac{(az + b)(c\bar z + d)}{(cz + d)(c\bar z + d)}\right)\\
         &= \Im\left(\frac{ac z\bar z + bd + ad z + bc\bar z}{|cz + d|^2}\right)\\
         &= \frac{ad\Im(z) - bc\Im(z)}{|cz + d|^2}\\
@@ -33,26 +36,38 @@ $\GL_2(\bbC)$ acts on $\widehat{\bbC}$. For $g = \begin{pmatrix}a & b\\ c & d\en
     \end{align*}
 \end{proof}
 
-\begin{lemma}\label{Lem:MF_denominator}
-    If $g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \GL_2(\bbR)$ and $z \in \bbC \setminus \bbR$, then $cz + d \ne 0$.
-\end{lemma}
+\begin{remark}\label{Rmk:MF_half_plane_action}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_denominator:1}, \pageref{Use:Lem:MF_denominator:2}.}}\par\nobreak
+    If $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \GL_2(\bbR)$ and $z \in \bbC \setminus \bbR$, then $cz + d \ne 0$. Indeed, $\det(\gamma) \ne 0$ implies $(c,d) \ne (0,0)$.
+    
+    Let $\GL_2^+(\bbR) = \{\gamma \in \GL_2(\bbR) \mid \det(\gamma) > 0\}$. For $\gamma \in \GL_2^+(\bbR)$ and $z \in \calH$, \phantomsection\label{Use:Prop:MF_imaginary_part:2}\propref{Prop:MF_imaginary_part} gives $\Im(\gamma z) > 0$. Thus $\GL_2^+(\bbR)$ stabilizes $\calH$.
+\end{remark}
 
-because $\det(g) \ne 0 \Longrightarrow (c, d) \ne (0, 0)$.
+Consequently, the action by Möbius transformations on $\widehat{\bbC}$ restricts to a well-defined left action of $\GL_2^+(\bbR)$ on $\calH$.
 
-\begin{corollary}\label{Cor:MF_half_plane}
-    The action of $\GL_2^+(\bbR)$ on $\widehat{\bbC}$ stabilizes $\calH$.
-\end{corollary}
+Note that every $\gamma \in \GL_2^+(\bbR)$ acts on $\calH$ in the same way as $(\det\gamma)^{-1/2}\gamma \in \SL_2(\bbR)$, so the $\GL_2^+(\bbR)$-action factors through $\SL_2(\bbR)$-action on $\calH$.
+
+For $z = x + iy \in \calH$, the affine map $w \mapsto yw + x$ sends $i$ to $z$ and is represented in $\SL_2(\bbR)$ by $\gamma_z = y^{-1/2}\begin{pmatrix}y & x\\ 0 & 1\end{pmatrix}$. Thus the action is transitive. For $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbR)$, the equation $\gamma i = i$ is equivalent to $ai + b = -c + di$, hence to $a = d$ and $b = -c$. The determinant condition then gives
+\[
+    \operatorname{Stab}_{\SL_2(\bbR)}(i)
+    = \left\{\begin{pmatrix}a & b\\ -b & a\end{pmatrix} \;\middle|\; a,b \in \bbR,\ a^2 + b^2 = 1\right\}
+    = \mathrm{SO}_2(\bbR).
+\]
+This gives the \termino{homogeneous space}\index[en]{homogeneous space}\index[zh]{qixingkongjian@齐性空间} representation
+\[
+    \SL_2(\bbR)/\mathrm{SO}_2(\bbR) \longrightarrow \calH,\qquad
+    \gamma\,\mathrm{SO}_2(\bbR) \longmapsto \gamma i.
+\]
 
 \subsection{Congruence Subgroups}\label{Sec:MF_congruence}
 For $N \in \bbZ_{\ge 1}$, let
 \[
-    \Gamma(N) = \left\{g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ) :
+    \Gamma(N) = \left\{\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ) \;\middle|\;
     \begin{pmatrix}a & b\\ c & d\end{pmatrix} \equiv
     \begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}\pmod N\right\}.
 \]
-This is the \termino{principal congruence subgroup of level $N$}.
+This is the \termino{principal congruence subgroup of level $N$}\index[en]{principal congruence subgroup of level n@principal congruence subgroup of level $N$}\index[zh]{jibiendezhutongyuziqun@级别 $N$ 的主同余子群}.
 
-\begin{proposition}\label{Prop:MF_principal_index}
+\begin{proposition}\label{Prop:MF_principal_index}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_principal_index:1}.}}\par\nobreak
     Let $N \ge 1$. Then:
     \begin{enumerate}[label=(\arabic*)]
         \item The reduction map
@@ -81,14 +96,15 @@ This is the \termino{principal congruence subgroup of level $N$}.
         \]
         Consider the set of all lifts
         \[
-            S = \left\{A + N\begin{pmatrix}k & \ell\\ s & t\end{pmatrix} :
+            S = \left\{A + N\begin{pmatrix}k & \ell\\ s & t\end{pmatrix} \;\middle|\;
             k, \ell, s, t \in \bbZ\right\}.
         \]
         We want to prove $S \cap \SL_2(\bbZ) \ne \varnothing$.
 
         \begin{enumerate}[label=\textit{Step~\arabic*.}]
             \item Find $c'$ and $d'$ with $\gcd(c', d') = 1$.
-            We seek integers $s, t$ such that
+            
+            It suffices to find integers $s, t$ such that
             \[
                 c' = c + sN, \qquad d' = d + tN, \qquad \gcd(c', d') = 1.
             \]
@@ -96,22 +112,18 @@ This is the \termino{principal congruence subgroup of level $N$}.
             \[
                 ad - bc \equiv 1\pmod N.
             \]
-            Set $g = \gcd(c, d)$. As $g \mid ad - bc$, this implies
-            \[
-                \boxed{\gcd(g, N) = 1.}
-            \]
-            (The case $N = 1$ is immediate, so we may assume $N > 1$.)
+            Set $g = \gcd(c, d)$. As $g \mid ad - bc$, this implies $\gcd(g, N) = 1$. (The case $N = 1$ is immediate, so we may assume $N > 1$.)
 
-            The argument is symmetric in $c$ and $d$. Moreover, $c$ and $d$ cannot both be zero, since $ad - bc \equiv 1\pmod N$. Thus, without loss of generality, assume $c \ne 0$ and take $s = 0$. In other words, put $c' = c$ and look for
+            The argument is symmetric in $c$ and $d$. Moreover, $c$ and $d$ cannot both be zero, since $ad - bc \equiv 1\pmod N$. Thus, w.l.o.g., assume $c \ne 0$ and take $s = 0$. In other words, put $c' = c$ and look for
             \[
                 d' = d + tN\qquad\text{with}\qquad\gcd(c, d + tN) = 1.
             \]
             By the Chinese remainder theorem, there exists $t \in \bbZ$ such that
             \[
-                \boxed{\begin{cases}
+                \begin{cases}
                     t \equiv 1\pmod p, & \text{for every prime }p \mid g, \\
                     t \equiv 0\pmod p, & \text{for every prime }p \mid c\text{ with }p \nmid g.
-                \end{cases}}
+                \end{cases}
             \]
             We now check that $\gcd(c, d + tN) = 1$. Let $p$ be any prime divisor of $c$.
             \begin{itemize}[leftmargin=2em, nosep]
@@ -126,7 +138,7 @@ This is the \termino{principal congruence subgroup of level $N$}.
             \end{itemize}
             Thus no prime divisor of $c$ divides $d + tN$, proving
             \[
-                \boxed{\gcd(c', d') = \gcd(c, d + tN) = 1.}
+                \gcd(c', d') = \gcd(c, d + tN) = 1.
             \]
 
             \item Find $k, \ell \in \bbZ$ to make the determinant equal to $1$.
@@ -228,20 +240,20 @@ This is the \termino{principal congruence subgroup of level $N$}.
         \[
             [\SL_2(\bbZ) : \Gamma(N)]
             = \prod_{p \mid N}p^{3n_p}\left(1 - \frac1{p^2}\right)
-            = \boxed{N^3\prod_{p \mid N}\left(1 - \frac1{p^2}\right)}.
+            = N^3\prod_{p \mid N}\left(1 - \frac1{p^2}\right).
         \]
     \end{enumerate}
 \end{proof}
 
 \begin{definition}\label{Def:MF_congruence}
-    A subgroup $\Gamma$ of $\SL_2(\bbZ)$ is a \termino{congruence subgroup} if $\Gamma(N) \subseteq \Gamma$ for some $N$.
+    A subgroup $\Gamma$ of $\SL_2(\bbZ)$ is a \termino{congruence subgroup}\index[en]{congruence subgroup@congruence subgroup}\index[zh]{tongyuziqun@同余子群} if $\Gamma(N) \subseteq \Gamma$ for some $N$.
 \end{definition}
 \begin{example}
     \begin{align*}
-        \Gamma_1(N) &= \left\{g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ) :
+        \Gamma_1(N) &= \left\{\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ) \;\middle|\;
         \begin{pmatrix}a & b\\ c & d\end{pmatrix} \equiv
         \begin{pmatrix}1 & *\\ 0 & 1\end{pmatrix}\pmod N\right\}, \\
-        \Gamma_0(N) &= \left\{g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ) :
+        \Gamma_0(N) &= \left\{\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ) \;\middle|\;
         \begin{pmatrix}a & b\\ c & d\end{pmatrix} \equiv
         \begin{pmatrix}* & *\\ 0 & *\end{pmatrix}\pmod N\right\}.
     \end{align*}
@@ -249,9 +261,7 @@ This is the \termino{principal congruence subgroup of level $N$}.
     \[
         \Gamma(N) \subseteq \Gamma_1(N) \subseteq \Gamma_0(N) \subseteq \SL_2(\bbZ).
     \]
-\end{example}
 
-\begin{proposition}\label{Prop:MF_congruence_quotients}
     Let $N \in \bbN_{\ge 1}$.
     \begin{enumerate}[label=\arabic*)]
         \item The map
@@ -267,78 +277,80 @@ This is the \termino{principal congruence subgroup of level $N$}.
         \]
         is a surjective group homomorphism with kernel $\Gamma_1(N)$.
     \end{enumerate}
-\end{proposition}
-\noindent Indeed,
-\[
-    \lambda_1(gg') = \lambda_1(g) + \lambda_1(g')\pmod N.
-\]
-To see that $\lambda_0$ is well-defined, note that
-\[
-    1 = \det(g) = ad - bc \equiv ad\pmod N
-    \quad \Longrightarrow \quad d \in (\bbZ/N\bbZ)^\times.
-\]
-Also,
-\[
-    \lambda_0(gg') = \lambda_0(g)\lambda_0(g').
-\]
+    Indeed,
+    \[
+        \lambda_1(\gamma\gamma') = \lambda_1(\gamma) + \lambda_1(\gamma')\pmod N.
+    \]
+    To see that $\lambda_0$ is well-defined, note that
+    \[
+        1 = \det(\gamma) = ad - bc \equiv ad\pmod N
+        \quad \Longrightarrow \quad d \in (\bbZ/N\bbZ)^\times.
+    \]
+    Also,
+    \[
+        \lambda_0(\gamma\gamma') = \lambda_0(\gamma)\lambda_0(\gamma').
+    \]
+\end{example}
 
-\subsubsection*{Summary} $\SL_2(\bbZ)$ acts on $\calH$.
-\[
-    0 \longrightarrow \Gamma(N) \longrightarrow \SL_2(\bbZ)
-    \longrightarrow \SL_2(\bbZ/N\bbZ) \longrightarrow 0,
-\]
-\[
-    0 \longrightarrow \Gamma(N) \longrightarrow \Gamma_1(N)
-    \longrightarrow \bbZ/N\bbZ \longrightarrow 0,
-\]
-\[
-    0 \longrightarrow \Gamma_1(N) \longrightarrow \Gamma_0(N)
-    \longrightarrow (\bbZ/N\bbZ)^\times\longrightarrow 0.
-\]
-\[
-    \begin{pmatrix}a & b\\ 0 & d\end{pmatrix}
-    \begin{pmatrix}1 & x\\ 0 & 1\end{pmatrix}
-    = \begin{pmatrix}a & ax + b\\ 0 & d\end{pmatrix}.
-\]
-\[
-    \begin{pmatrix}a & b\\ 0 & d\end{pmatrix}
-    \begin{pmatrix}1 & -d^{-1}b\\ 0 & 1\end{pmatrix}
-    = \begin{pmatrix}a & 0\\ 0 & d\end{pmatrix}.
-\]
+\begin{remark}
+    $\SL_2(\bbZ)$ acts on $\calH$.
+    \[
+        0 \longrightarrow \Gamma(N) \longrightarrow \SL_2(\bbZ)
+        \longrightarrow \SL_2(\bbZ/N\bbZ) \longrightarrow 0,
+    \]
+    \[
+        0 \longrightarrow \Gamma(N) \longrightarrow \Gamma_1(N)
+        \longrightarrow \bbZ/N\bbZ \longrightarrow 0,
+    \]
+    \[
+        0 \longrightarrow \Gamma_1(N) \longrightarrow \Gamma_0(N)
+        \longrightarrow (\bbZ/N\bbZ)^\times\longrightarrow 0.
+    \]
+    \[
+        \begin{pmatrix}a & b\\ 0 & d\end{pmatrix}
+        \begin{pmatrix}1 & x\\ 0 & 1\end{pmatrix}
+        = \begin{pmatrix}a & ax + b\\ 0 & d\end{pmatrix}.
+    \]
+    \[
+        \begin{pmatrix}a & b\\ 0 & d\end{pmatrix}
+        \begin{pmatrix}1 & -d^{-1}b\\ 0 & 1\end{pmatrix}
+        = \begin{pmatrix}a & 0\\ 0 & d\end{pmatrix}.
+    \]
+\end{remark}
 
 \subsection{Weak Modular Functions}\label{Sec:MF_weak}
 \begin{definition}\label{Def:MF_automorphy}
-    For $g = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$ and $z \in \calH$, the \termino{factor of automorphy} is
+    For $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$ and $z \in \calH$, the \termino{factor of automorphy}\index[en]{factor of automorphy@factor of automorphy}\index[zh]{zishouyinzi@自守因子} is
     \[
-        j(g, z) = cz + d \in \bbC^\times.
+        j(\gamma, z) = cz + d \in \bbC^\times.
     \]
 \end{definition}
-\begin{definition}\label{Def:MF_slash}
-    For $g \in \SL_2(\bbZ)$ and $k \in \bbZ$, the weight-$k$ operator $[g]_k$ associates to a function $f : \calH \to \bbC$ the function $f[g]_k : \calH \to \bbC$ defined by
+\begin{definition}\label{Def:MF_slash}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_slash:1}.}}\par\nobreak
+    For $\gamma \in \SL_2(\bbZ)$ and $k \in \bbZ$, the \termino{weight-$k$ slash operator}\index[en]{slash operator@slash operator}\index[zh]{quankxiegangsuanzi@权 $k$ 斜杠算子} $[\gamma]_k$ associates to a function $f : \calH \to \bbC$ the function $f[\gamma]_k : \calH \to \bbC$, also denoted by $f|_k\gamma$, defined by
     \[
-        (f[g]_k)(z) = j(g, z)^{-k}f(gz), \qquad z \in \calH.
+        (f[\gamma]_k)(z) = (f|_k\gamma)(z) = j(\gamma, z)^{-k}f(\gamma z), \qquad z \in \calH.
     \]
 \end{definition}
 
-\begin{lemma}\label{Lem:MF_slash}
-    Let $g, g' \in \SL_2(\bbZ)$, $z \in \calH$, and $f : \calH \to \bbC$. For every $k \in \bbZ$, the following identities hold:
+\begin{lemma}\label{Lem:MF_slash}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Lem:MF_slash:1}, \pageref{Use:Lem:MF_slash:2}.}}\par\nobreak
+    Let $\gamma, \gamma' \in \SL_2(\bbZ)$, $z \in \calH$, and $f : \calH \to \bbC$. For every $k \in \bbZ$, the following identities hold:
     \begin{enumerate}[label=(\arabic*)]
-        \item $j(gg', z) = j(g, g'z)\,j(g', z)$.
-        \item $f[gg']_k = (f[g]_k)[g']_k$.
-        \item $\displaystyle\frac{d}{dz}(gz) = \frac{1}{j(g, z)^2}$.
+        \item $j(\gamma\gamma', z) = j(\gamma, \gamma'z)\,j(\gamma', z)$.
+        \item $f[\gamma\gamma']_k = (f[\gamma]_k)[\gamma']_k$.
+        \item $\displaystyle\frac{d}{dz}(\gamma z) = \frac{1}{j(\gamma, z)^2}$.
     \end{enumerate}
 \end{lemma}
 These three identities can be verified by direct calculation and are left as an exercise.
 
 \begin{definition}\label{Def:MF_weak}
-    Let $\Gamma$ be a congruence subgroup and let $k \in \bbZ$. A function $f : \calH \to \bbC$ is \termino{weakly modular of weight $k$} if
+    Let $\Gamma$ be a congruence subgroup and let $k \in \bbZ$. A function $f : \calH \to \bbC$ is \termino{weakly modular of weight $k$}\index[en]{weakly modular of weight k@weakly modular of weight $k$}\index[zh]{quankruomo@权 $k$ 弱模} if
     \begin{enumerate}[label=(\arabic*)]
         \item $f$ is meromorphic;
         \item $f[\gamma]_k = f$ for every $\gamma \in \Gamma$.
     \end{enumerate}
 \end{definition}
 \begin{remarkstar}
-    By \lemref{Lem:MF_denominator}, $j(g, z)$ is nonzero on the upper half-plane. Hence if $f$ is meromorphic, then $f[g]_k$ is also meromorphic.
+    By \phantomsection\label{Use:Lem:MF_denominator:1}\rmkref{Rmk:MF_half_plane_action}, $j(\gamma, z)$ is nonzero on the upper half-plane. Hence if $f$ is meromorphic, then $f[\gamma]_k$ is also meromorphic.
 \end{remarkstar}
 
 \begin{remark}
@@ -372,7 +384,7 @@ These three identities can be verified by direct calculation and are left as an 
 \begin{remark}
     Suppose that the congruence subgroup $\Gamma = \langle\gamma_1, \cdots, \gamma_n\rangle$.
     
-    By \lemref{Lem:MF_slash}(2), to check weak modularity for a meromorphic function $f$, it suffices to verify
+    By \phantomsection\label{Use:Lem:MF_slash:1}\lemref{Lem:MF_slash}(2), to check weak modularity for a meromorphic function $f$, it suffices to verify
     \[
         f[\gamma_i]_k = f, \qquad i = 1, \cdots, n,
     \]
@@ -417,20 +429,20 @@ These three identities can be verified by direct calculation and are left as an 
 \end{proof}
 
 \subsection{Cusps}\label{Sec:MF_cusps}
-Put $X = \bbQ \cup \{\infty\} = \bbP^1(\bbQ)$. Since $\SL_2(\bbZ)$ stabilizes $X$, its action on $X$ is well-defined. We call the $\Gamma$-orbits in $X$ the \termino{cusps} of $\Gamma$.
+Put $X = \bbQ \cup \{\infty\} = \bbP^1(\bbQ)$. Since $\SL_2(\bbZ)$ stabilizes $X$, its action on $X$ is well-defined. We call the $\Gamma$-orbits in $X$ the \termino{cusps}\index[en]{cusps@cusps}\index[zh]{jiandian@尖点} of $\Gamma$.
 
-Let $\Gamma$ be a congruence subgroup. For $x \in X$, its \termino{$\Gamma$-orbit} is
+Let $\Gamma$ be a congruence subgroup. For $x \in X$, its \termino{$\Gamma$-orbit}\index[en]{gamma-orbit@$\Gamma$-orbit}\index[zh]{gammaguidao@$\Gamma$ 轨道} is
 \[
-    \Gamma \cdot x = \{\gamma x : \gamma \in \Gamma\}.
+    \Gamma \cdot x = \{\gamma x \mid \gamma \in \Gamma\}.
 \]
 We write $x \sim _{\Gamma}y$ if $y = \gamma x$ for some $\gamma \in \Gamma$, and denote the corresponding orbit (equivalence class) by $[x]_{\Gamma} = \Gamma \cdot x$.
 
 \begin{definition}\label{Def:MF_cusps}
-    The \termino{set of cusps} of $\Gamma$ is the orbit set
+    The \termino{set of cusps}\index[en]{set of cusps@set of cusps}\index[zh]{jiandianji@尖点集} of $\Gamma$ is the orbit set
     \[
         \Gamma \backslash X
         = \Gamma \backslash \bigl(\bbQ \cup \{\infty\}\bigr)
-        = \{[x]_{\Gamma} : x \in X\}.
+        = \{[x]_{\Gamma} \mid x \in X\}.
     \]
 \end{definition}
 
@@ -452,9 +464,9 @@ We write $x \sim _{\Gamma}y$ if $y = \gamma x$ for some $\gamma \in \Gamma$, and
         The point $\infty$ itself is in its own orbit, so every element of $X$ is in the orbit of $\infty$.
 
         \item Put $G = \SL_2(\bbZ)$. Since $\Gamma$ is a
-        congruence subgroup, there exists $N \ge 1$ with $H \defeq \Gamma(N) \subseteq \Gamma$. By \propref{Prop:MF_principal_index}, $H \trianglelefteq G$ and $G/H$ is finite. Write $\overline{g} = gH \in G/H$ and $[x]_H = H \cdot x \in H \backslash X$. The group $G/H$ acts on the $H$-orbit space $H \backslash X$ via
+        congruence subgroup, there exists $N \ge 1$ with $H \defeq \Gamma(N) \subseteq \Gamma$. By \phantomsection\label{Use:Prop:MF_principal_index:1}\propref{Prop:MF_principal_index}, $H \trianglelefteq G$ and $G/H$ is finite. Write $\overline{\gamma} = \gamma H \in G/H$ and $[x]_H = H \cdot x \in H \backslash X$. The group $G/H$ acts on the $H$-orbit space $H \backslash X$ via
         \[
-            \overline{g} \cdot [x]_H \defeq [gx]_H.
+            \overline{\gamma} \cdot [x]_H \defeq [\gamma x]_H.
         \]
         This is well-defined because $H$ is normal in $G$. Taking orbits in two stages gives
         \[
@@ -474,9 +486,9 @@ We write $x \sim _{\Gamma}y$ if $y = \gamma x$ for some $\gamma \in \Gamma$, and
 
 Let
 \[
-    D = \{q \in \bbC : |q| < 1\}, \qquad D' = D \setminus \{0\}
+    D = \{q \in \bbC \mid |q| < 1\}, \qquad D' = D \setminus \{0\}
 \]
-be the \termino{open complex unit disk} and the \termino{punctured open complex unit disk}, respectively. Let $h \in \bbN_{ > 0}$. The function
+be the \termino{open complex unit disk}\index[en]{open complex unit disk@open complex unit disk}\index[zh]{fudanweikaiyuanpan@复单位开圆盘} and the \termino{punctured open complex unit disk}\index[en]{punctured open complex unit disk@punctured open complex unit disk}\index[zh]{quxinfudanweikaiyuanpan@去心复单位开圆盘}, respectively. Let $h \in \bbN_{ > 0}$. The function
 \[
     q_h : \calH \longrightarrow D', \qquad
     z \longmapsto q_h(z) = e^{2\pi iz/h}
@@ -489,12 +501,12 @@ Let $f : \calH \to \bbC$ be an $h\bbZ$-periodic function. Since $q_h$ identifies
 \]
 
 \begin{definition}\label{Def:MF_at_infinity}
-    We say that $f$ is \termino{meromorphic} (respectively, \termino{holomorphic}) \termino{at $\infty$} if $\widetilde f$ extends meromorphically (respectively, holomorphically) across $0 \in D$.
+    We say that $f$ is \termino{meromorphic}\index[en]{meromorphic@meromorphic}\index[zh]{yachun@亚纯} (respectively, \termino{holomorphic}\index[en]{holomorphic@holomorphic}\index[zh]{quanchun@全纯}) \termino{at $\infty$}\index[en]{at infinity@at $\infty$}\index[zh]{zaiwuqiongyuanchu@在无穷远处} if $\widetilde f$ extends meromorphically (respectively, holomorphically) across $0 \in D$.
 \end{definition}
 
-If $f$ is meromorphic at $\infty$, then $\widetilde f$ has a Laurent expansion at $0$. Thus $f$ has a \termino{Fourier expansion} (or \termino{$q_h$-expansion})
+If $f$ is meromorphic at $\infty$, then $\widetilde f$ has a Laurent expansion at $0$. Thus $f$ has a \termino{Fourier expansion}\index[en]{fourier expansion@Fourier expansion}\index[zh]{fourierzhankai@Fourier 展开} (or \termino{$q_h$-expansion}\index[en]{qh-expansion@$q_h$-expansion}\index[zh]{qhzhankai@$q_h$ 展开})
 \[
-    \boxed{f(z) = \sum_{n = - m}^{\infty}a(n)\,q_h(z)^n, \qquad m \ge 0, }
+    f(z) = \sum_{n = - m}^{\infty}a(n)\,q_h(z)^n, \qquad m \ge 0, 
 \]
 valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no negative powers (we can take $m = 0$), and
 \[
@@ -502,8 +514,8 @@ valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no nega
 \]
 
 \subsection{Modular Forms}\label{Sec:MF_forms}
-\begin{definition}\label{Def:MF_modular_form}
-    Let $k \in \bbZ$ and let $\Gamma$ be a congruence subgroup. A \termino{modular form of weight $k$} with respect to $\Gamma$ is a function $f : \calH \to \bbC$ such that
+\begin{definition}\label{Def:MF_modular_form}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_modular_form:1}, \pageref{Use:Def:MF_modular_form:2}.}}\par\nobreak
+    Let $k \in \bbZ$ and let $\Gamma$ be a congruence subgroup. A \termino{modular form of weight $k$}\index[en]{modular form of weight k@modular form of weight $k$}\index[zh]{quankmoxingshi@权 $k$ 模形式} with respect to $\Gamma$ is a function $f : \calH \to \bbC$ such that
     \begin{enumerate}[label=(\arabic*)]
         \item $f$ is holomorphic on $\calH$;
         \item $f$ is weakly modular of weight $k$ with respect to $\Gamma$;
@@ -511,14 +523,14 @@ valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no nega
     \end{enumerate}
 \end{definition}
 \begin{definition}\label{Def:MF_cusp_form}
-    A modular form of weight $k$ with respect to $\Gamma$ is a \termino{cusp form} if
+    A modular form of weight $k$ with respect to $\Gamma$ is a \termino{cusp form}\index[en]{cusp form@cusp form}\index[zh]{jiandianxingshi@尖点形式} if
     \[
         \forall\alpha \in \SL_2(\bbZ), \qquad (f[\alpha]_k)(\infty) = 0.
     \]
 \end{definition}
 
 \begin{remark}
-    Condition (3) of \defref{Def:MF_modular_form} only needs to be checked for finitely many $\alpha$. Indeed, the congruence subgroup $\Gamma$ has finite index. Choose representatives $\alpha_1, \cdots, \alpha_r$ of the left-coset space $\Gamma \backslash \SL_2(\bbZ)$. Every $\alpha \in \SL_2(\bbZ)$ can be written as $\alpha = \gamma\alpha_i$ with $\gamma \in \Gamma$. By \lemref{Lem:MF_slash}(2),
+    Condition (3) of \phantomsection\label{Use:Def:MF_modular_form:1}\defref{Def:MF_modular_form} only needs to be checked for finitely many $\alpha$. Indeed, the congruence subgroup $\Gamma$ has finite index. Choose representatives $\alpha_1, \cdots, \alpha_r$ of the left-coset space $\Gamma \backslash \SL_2(\bbZ)$. Every $\alpha \in \SL_2(\bbZ)$ can be written as $\alpha = \gamma\alpha_i$ with $\gamma \in \Gamma$. By \phantomsection\label{Use:Lem:MF_slash:2}\lemref{Lem:MF_slash}(2),
     \[
         f[\alpha]_k = f[\gamma\alpha_i]_k = (f[\gamma]_k)[\alpha_i]_k = f[\alpha_i]_k.
     \]
@@ -546,9 +558,24 @@ valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no nega
 
 \end{example}
 
+% Modular forms for students, Proposition 1.6.
+\begin{proposition}[Holomorphy at the Cusps]\label{Prop:MF_cusp_growth}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_cusp_growth:1}.}}\par\nobreak
+    Let $\Gamma(N) \subseteq \Gamma$ and let $f$ be holomorphic on $\calH$ and weakly modular of weight $k$ with respect to $\Gamma$. The following conditions are equivalent.
+    \begin{enumerate}[label=(\arabic*)]
+        \item $f$ is holomorphic at every cusp.
+        \item For every $\delta \in \SL_2(\bbZ)$, $(f[\delta]_k)(x + iy)$ remains bounded as $y \to \infty$, uniformly in $x \in [0,N]$.
+        \item $f$ is holomorphic at $\infty$ and its Fourier expansion $f(z) = \sum_{n \geq 0}a_n q_N^n$ satisfies $a_n = O(n^A)$ for some $A \geq 0$.
+    \end{enumerate}
+    In (2), uniform convergence to $0$ at every cusp characterizes cusp forms.
+\end{proposition}
+
+\begin{remark}
+    Indeed, $\delta^{-1}\Gamma\delta$ contains $\Gamma(N)$, so $f[\delta]_k$ has period $N$. The strip $0 \leq x \leq N$, $y > Y$ maps onto $0 < |q_N| < e^{-2\pi Y/N}$. The equivalence of (1) and (2) follows by removing the singularity at $q_N = 0$. The value there is the constant Fourier coefficient.
+\end{remark}
+
 \subsection{Eisenstein Series}\label{Sec:MF_Eisenstein}
 \begin{definition}
-    Let $k > 2$ be an even integer. The \termino{Eisenstein series of weight $k$} is the function
+    Let $k > 2$ be an even integer. The \termino{Eisenstein series of weight $k$}\index[en]{eisenstein series of weight k@Eisenstein series of weight $k$}\index[zh]{quankeisensteinjishu@权 $k$ Eisenstein 级数} is the function
     \[
         G_k : \calH \to \bbC, \quad z \mapsto \sum_{(c, d) \in \bbZ^2 \setminus \{(0, 0)\}} \frac{1}{(cz + d)^k}.
     \]
@@ -567,45 +594,62 @@ valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no nega
         \[
             \Omega(A, B) \defeq \{z = x + iy \in \calH \mid |x| \leqslant A,\ y \geqslant B\}, \quad A, B > 0.
         \]
-        We seek a constant $K > 0$, depending only on $A$ and $B$, such that
-        \begin{equation}\label{eq:MF_Eisenstein_bound}
-            |cz + d|^2 \geqslant K|ci + d|^2 = K(c^2 + d^2)
-        \end{equation}
-        for every $z \in \Omega(A, B)$ and $(c, d) \neq (0, 0)$. Take
+        We prove that $\exists C \in \bbR_{> 0}$ s.t.
         \[
-            K = \frac{B^2}{1 + (A + B)^2} < 1.
+            \frac{1}{|cz + d|^k} \leqslant \frac{C}{|ci + d|^k} \tag{*}
         \]
-        If $c = 0$, \eqref{eq:MF_Eisenstein_bound} follows from $K < 1$. If $c \neq 0$, put $\lambda = d/c$. It suffices to show that
+        for every $z \in \Omega(A, B)$ and $(c, d) \neq (0, 0)$. It suffices to find $K > 0$ such that
         \[
-            \frac{(\lambda + x)^2 + y^2}{1 + \lambda^2} \geqslant K.
+            |cz + d|^2 \geqslant K|ci + d|^2 = K(c^2 + d^2).
         \]
-        \begin{enumerate}[label=\textbf{Case~\arabic*}]
-            \item $|\lambda| \leqslant A + B$.
-            Since $y \geqslant B$,
+        Writing $z = x + iy$, this is equivalent to
+        \[
+            (cx + d)^2 + (cy)^2 \geqslant K(c^2 + d^2). \tag{**}
+        \]
+        We require this for every $z \in \Omega(A, B)$ and $(c, d) \neq (0, 0)$.
+        \begin{itemize}
+            \item $c = 0$.
+            Then $(**)$ holds for every $K \in (0, 1)$.
+            \item $c \neq 0$.
+            Put $\lambda = d/c$. Then $(**)$ is equivalent to
             \[
-                \frac{(\lambda + x)^2 + y^2}{1 + \lambda^2} \geqslant \frac{B^2}{1 + (A + B)^2} = K.
+                \frac{(\lambda + x)^2 + y^2}{1 + \lambda^2} \geqslant K.
             \]
-            \item $|\lambda| > A + B$.
-            We have
+            Take
             \[
-                \left|\frac{x}{\lambda}\right| \leqslant \frac{A}{|\lambda|} < \frac{A}{A + B} < 1.
+                K = \frac{B^2}{1 + (A + B)^2} \in (0, 1).
             \]
-            By the reverse triangle inequality,
-            \[
-                \left|1 + \frac{x}{\lambda}\right| \geqslant 1 - \left|\frac{x}{\lambda}\right| > \frac{B}{A + B}.
-            \]
-            % The board's next intermediate line omits an absolute value on lambda; correction pending confirmation. The squared estimate below is stated on the board.
-            Hence
-            \[
-                \frac{(\lambda + x)^2 + y^2}{1 + \lambda^2} \geqslant \frac{B^2}{(A + B)^2}\frac{\lambda^2}{1 + \lambda^2}.
-            \]
-            The function $t \mapsto t/(1 + t)$ is increasing for $t \geqslant 0$, so
-            \[
-                \frac{\lambda^2}{1 + \lambda^2} \geqslant \frac{(A + B)^2}{1 + (A + B)^2}.
-            \]
-            Combining these inequalities gives the required lower bound $K$.
-        \end{enumerate}
-        By \eqref{eq:MF_Eisenstein_bound},
+            \begin{enumerate}[label=\textbf{Case~\arabic*}]
+                \item $|\lambda| \leqslant A + B$.
+                Since $y \geqslant B$,
+                \[
+                    \frac{(\lambda + x)^2 + y^2}{1 + \lambda^2} \geqslant \frac{B^2}{1 + (A + B)^2} = K.
+                \]
+                \item $|\lambda| > A + B$.
+                We have
+                \[
+                    \left|\frac{x}{\lambda}\right| \leqslant \frac{A}{|\lambda|} < \frac{A}{A + B} < 1.
+                \]
+                By the reverse triangle inequality,
+                \[
+                    \left|1 + \frac{x}{\lambda}\right| \geqslant 1 - \left|\frac{x}{\lambda}\right| > \frac{B}{A + B}.
+                \]
+                Thus
+                \[
+                    |\lambda + x| = |\lambda|\left|1 + \frac{x}{\lambda}\right| > \frac{B}{A + B}|\lambda|.
+                \]
+                Hence
+                \[
+                    \frac{(\lambda + x)^2 + y^2}{1 + \lambda^2} \geqslant \frac{B^2}{(A + B)^2}\frac{\lambda^2}{1 + \lambda^2}.
+                \]
+                The function $t \mapsto t/(1 + t)$ is increasing for $t \geqslant 0$, so
+                \[
+                    \frac{\lambda^2}{1 + \lambda^2} \geqslant \frac{(A + B)^2}{1 + (A + B)^2}.
+                \]
+                Combining these inequalities gives the required lower bound $K$.
+            \end{enumerate}
+        \end{itemize}
+        By $(**)$,
         \[
             \frac{1}{|cz + d|^k} \leqslant \frac{K^{-k/2}}{|ci + d|^k}.
         \]
@@ -613,38 +657,34 @@ valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no nega
         \[
             \sideset{}{'}\sum_{(c, d)} \frac{1}{|ci + d|^k} = \sideset{}{'}\sum_{(c, d)} \frac{1}{(c^2 + d^2)^{k/2}}
         \]
-        converges for $k > 2$; this is left as an exercise. The Weierstrass M-test gives absolute and uniform convergence on $\Omega(A, B)$. Every compact subset of $\calH$ is contained in some $\Omega(A, B)$, and each summand is holomorphic by \lemref{Lem:MF_denominator}. Therefore $G_k$ is holomorphic on $\calH$.
+        converges for $k > 2$; this is left as an exercise. The Weierstrass M-test (\thmref{}) gives uniform convergence on each $\Omega(A, B)$. Every compact subset of $\calH$ is contained in some $\Omega(A, B)$, so the series converges uniformly on compact subsets of $\calH$. Each summand is holomorphic by \phantomsection\label{Use:Lem:MF_denominator:2}\rmkref{Rmk:MF_half_plane_action}. By the theorem that a locally uniform limit of holomorphic functions is holomorphic (\thmref{}), applied to the partial sums, $G_k$ is holomorphic on $\calH$.
+
+        The same estimate also gives absolute convergence at every point of $\Omega(A, B)$. Since every point of $\calH$ belongs to some $\Omega(A, B)$, the series converges absolutely at every point of $\calH$. This will justify reindexing the sum in (2).
 
         \item $G_k$ is weakly modular of weight $k$ with respect to $\SL_2(\bbZ)$.
-        Let $g = \begin{pmatrix}\alpha & \beta\\ \gamma & \delta\end{pmatrix} \in \SL_2(\bbZ)$. Then
+        Let $\gamma = \begin{pmatrix}\alpha & \beta\\ \gamma_0 & \delta\end{pmatrix} \in \SL_2(\bbZ)$. Then
         \[
             \begin{aligned}
-                G_k(gz) &= \sideset{}{'}\sum_{(c, d)} \frac{1}{\left(c\frac{\alpha z + \beta}{\gamma z + \delta} + d\right)^k}\\
-                &= (\gamma z + \delta)^k\sideset{}{'}\sum_{(c, d)} \frac{1}{((c\alpha + d\gamma)z + (c\beta + d\delta))^k}.
+                G_k(\gamma z) &= \sideset{}{'}\sum_{(c, d)} \frac{1}{\left(c\frac{\alpha z + \beta}{\gamma_0 z + \delta} + d\right)^k}\\
+                &= (\gamma_0 z + \delta)^k\sideset{}{'}\sum_{(c, d)} \frac{1}{((c\alpha + d\gamma_0)z + (c\beta + d\delta))^k}.
             \end{aligned}
         \]
         The map
         \[
-            \bbZ^2 \setminus \{(0, 0)\} \to \bbZ^2 \setminus \{(0, 0)\}, \quad (c, d) \mapsto (c, d)g = (c\alpha + d\gamma, c\beta + d\delta)
+            \bbZ^2 \setminus \{(0, 0)\} \to \bbZ^2 \setminus \{(0, 0)\}, \quad (c, d) \mapsto (c, d)\gamma = (c\alpha + d\gamma_0, c\beta + d\delta)
         \]
-        is a bijection with inverse $(c, d) \mapsto (c, d)g^{-1}$. By absolute convergence, we may reindex the sum, obtaining
+        is a bijection with inverse $(c, d) \mapsto (c, d)\gamma^{-1}$. By (1), $G_k$ converges absolutely, so we may reindex the sum by \thmref{}, obtaining
         \[
-            G_k(gz) = (\gamma z + \delta)^kG_k(z),
+            G_k(\gamma z) = (\gamma_0 z + \delta)^kG_k(z),
         \]
-        i.e. $G_k[g]_k = G_k$.
+        i.e. $G_k[\gamma]_k = G_k$.
 
         \item $G_k$ is holomorphic at $\infty$.
-        By (2), $G_k(z + 1) = G_k(z)$. Hence $G_k$ induces a holomorphic function $\widetilde G_k$ on the punctured unit disk through $q = e^{2\pi iz}$. It suffices to show that $\widetilde G_k$ is bounded near $q = 0$.
-
-        Fix $B > 0$. By (1), $G_k$ is bounded on $\Omega(1, B)$ by the finite constant
-        \[
-            K^{-k/2}\sideset{}{'}\sum_{(c, d)} \frac{1}{|ci + d|^k}.
-        \]
-        By periodicity, every $z$ with $\Im(z) \geqslant B$ can be translated into $\Omega(1, B)$ without changing $G_k(z)$. Thus $\widetilde G_k$ is bounded for $0 < |q| \leqslant e^{-2\pi B}$ and extends holomorphically across $q = 0$ by the removable singularity theorem. Finally, $G_k[\alpha]_k = G_k$ for every $\alpha \in \SL_2(\bbZ)$, so all the conditions in \defref{Def:MF_modular_form} hold.
+        By (2), $G_k$ is $\bbZ$-periodic and induces a holomorphic function $\widetilde G_k$ on $D'$. By the removable singularity theorem (\thmref{}), it suffices to show that $G_k(z)$ is bounded as $\Im(z) \to \infty$. By periodicity, it is enough to work on $\Omega(1, B)$ for a fixed $B > 0$, where $G_k$ is bounded by (1). Finally, $G_k[\alpha]_k = G_k$ for every $\alpha \in \SL_2(\bbZ)$, so all the conditions in \phantomsection\label{Use:Def:MF_modular_form:2}\defref{Def:MF_modular_form} hold.
     \end{enumerate}
 \end{proof}
 
-\begin{proposition}[Fourier Expansion]\label{Prop:MF_Eisenstein_Fourier}
+\begin{proposition}[Fourier Expansion]\label{Prop:MF_Eisenstein_Fourier}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_Eisenstein_Fourier:1}.}}\par\nobreak
     Let $k > 2$ be an even integer and $q = e^{2\pi iz}$. Then
     \[
         G_k(z) = 2\zeta(k) + \frac{2(2\pi i)^k}{(k - 1)!}\sum_{n = 1}^{\infty}\sigma_{k - 1}(n)q^n,
@@ -693,13 +733,103 @@ valid for $\Im(z)$ sufficiently large. In the holomorphic case there are no nega
     \end{enumerate}
 \end{proof}
 
-\subsection{The Discriminant and the Modular Invariant}\label{Sec:MF_discriminant}
+\begin{definition}\label{Def:MF_normalized_Eisenstein}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_normalized_Eisenstein:1}.}}\par\nobreak
+    Let $k > 2$ be even. By \phantomsection\label{Use:Prop:MF_Eisenstein_Fourier:1}\propref{Prop:MF_Eisenstein_Fourier}, the constant term of $G_k$ is $2\zeta(k)$. The \termino{normalized Eisenstein series}\index[zh]{Eisensteinjishu@Eisenstein 级数!guifanhuaEisensteinjishu@规范化 Eisenstein 级数}\index[en]{eisenstein series@Eisenstein series!normalized Eisenstein series@normalized Eisenstein series} of weight $k$ is
+    \[
+        E_k(z) \defeq \frac{G_k(z)}{2\zeta(k)}, \qquad E_k(\infty) = 1.
+    \]
+\end{definition}
+
+The \termino{Bernoulli numbers}\index[zh]{Bernoullishu@Bernoulli 数}\index[en]{bernoulli numbers@Bernoulli numbers} $B_n$ are defined by
+\[
+    \frac{t}{e^t - 1} = \sum_{n = 0}^{\infty}B_n\frac{t^n}{n!}.
+\]
+For even $k > 2$, substituting $\zeta(k) = -(2\pi i)^k B_k/(2k!)$ from \phantomsection\label{Use:Cor:MF_zeta_even:1}\corref{Cor:MF_zeta_even} into the Fourier expansion gives
+\[
+    E_k(z) = 1 - \frac{2k}{B_k}\sum_{n = 1}^{\infty}\sigma_{k - 1}(n)q^n, \qquad q = e^{2\pi iz}.
+\]
+In particular, $B_4 = -1/30$ and $B_6 = 1/42$ give
+\[
+    E_4(z) = 1 + 240\sum_{n = 1}^{\infty}\sigma_3(n)q^n, \qquad
+    E_6(z) = 1 - 504\sum_{n = 1}^{\infty}\sigma_5(n)q^n.
+\]
+
+\begin{remark}
+    The two normalizations of the Eisenstein series give rise to two common normalizations of the \phantomsection\label{Use:Def:MF_discriminant:1}\namelink{Def:MF_discriminant}{discriminant function}. Indeed, $\zeta(4) = \pi^4/90$ and $\zeta(6) = \pi^6/945$ give
+    \[
+        60G_4 = \frac{(2\pi)^4}{12}E_4, \qquad 140G_6 = \frac{(2\pi)^6}{216}E_6.
+    \]
+    Thus the \termino{normalized modular discriminant}\index[zh]{panbieshihanshu@判别式函数!guifanhuamopanbieshi@规范化模判别式}\index[en]{discriminant function@discriminant function!normalized modular discriminant@normalized modular discriminant} $\Delta_{\mathrm{norm}}$ and the function $\Delta$ defined below are related by
+    \[
+        \Delta_{\mathrm{norm}} \defeq \frac{E_4^3 - E_6^2}{1728}
+        = \frac{(60G_4)^3 - 27(140G_6)^2}{(2\pi)^{12}}
+        = \frac{\Delta}{(2\pi)^{12}}.
+    \]
+\end{remark}
+
+% Modular forms for students, Section 1.3.
+\subsubsection{The Eisenstein Series of Weight Two}\label{Sec:MF_E2}
+
+For $k = 2$ the sum over the lattice is no longer absolutely convergent. We first sum over $n$ and then over $m$, omitting $(m,n) = (0,0)$. Put
+\[
+    G_2(z) \defeq \sum_{m \in \bbZ}\sum_{\substack{n \in \bbZ\\(m,n) \neq (0,0)}}\frac{1}{(mz + n)^2}.
+\]
+The partial fraction expansion of $\pi\cot(\pi z)$ gives $\sum_{n \in \bbZ}(n - z)^{-2} = -4\pi^2\sum_{r \geq 1}r q^r$. Separating $m = 0$ and pairing $m$ with $-m$ gives
+\[
+    G_2(z) = 2\zeta(2) - 8\pi^2\sum_{m,r \geq 1}r q^{mr}, \qquad
+    E_2(z) \defeq \frac{G_2(z)}{2\zeta(2)} = 1 - 24\sum_{n \geq 1}\sigma_1(n)q^n.
+\]
+For $|q| \leq r_0 < 1$, the double series is bounded absolutely by $\sum_{r \geq 1}r r_0^r/(1 - r_0)$. Thus $G_2$ is holomorphic on $\calH$ and at $\infty$.
+
+\begin{proposition}\label{Prop:MF_G2_transform}
+    We have $G_2(z + 1) = G_2(z)$ and
+    \[
+        z^{-2}G_2(-1/z) = G_2(z) - \frac{2\pi i}{z}.
+    \]
+\end{proposition}
+
+\begin{proof}
+    Periodicity follows from the Fourier expansion. Under inversion the two summations occur in reverse order,
+    \[
+        z^{-2}G_2(-1/z) = 2\zeta(2) + \sum_{n \in \bbZ}\sum_{m \neq 0}(mz + n)^{-2}.
+    \]
+    Put $w = mz + n$. To compare the two orders, use the absolutely convergent series with summand
+    \[
+        \frac{1}{w^2(w + 1)} = \frac{1}{w^2} - \left(\frac{1}{w} - \frac{1}{w + 1}\right), \qquad m \neq 0.
+    \]
+    Absolute convergence follows from $|mz + n| \gg_z (m^2 + n^2)^{1/2}$. Summing first over $n$, the difference in parentheses telescopes to $0$, leaving $G_2(z) - 2\zeta(2)$. In the reverse order, pair $(m,n)$ with $(-m,-n - 1)$ in the sum of the differences. Their contribution is twice
+    \[
+        \begin{aligned}
+            \lim_{N \to \infty}\sum_{n = -N}^{N - 1}\sum_{m \geq 1}\left(\frac{1}{mz + n} - \frac{1}{mz + n + 1}\right)
+            &= \lim_{N \to \infty}\sum_{m \geq 1}\left(\frac{1}{mz - N} - \frac{1}{mz + N}\right)\\
+            &= -\frac{1}{z}\lim_{N \to \infty}\left(\pi\cot\frac{\pi N}{z} - \frac{z}{N}\right) = -\frac{\pi i}{z},
+        \end{aligned}
+    \]
+    since $\Im(N/z) \to -\infty$. Comparing the two sums gives the assertion.
+\end{proof}
+
+\begin{corollary}\label{Cor:MF_G2_completion}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_G2_completion:1}.}}\par\nobreak
+    For $z = x + iy$, put $\widetilde G_2(z) = G_2(z) - \pi/y$. Then $\widetilde G_2$ satisfies the weight-$2$ transformation law for $\SL_2(\bbZ)$. In particular, if $\gamma = \begin{pmatrix}a & b\\ c & d\end{pmatrix} \in \SL_2(\bbZ)$, then
+    \[
+        (G_2[\gamma]_2)(z) = G_2(z) - \frac{2\pi i c}{cz + d}, \qquad E_2(-1/z) = z^2 E_2(z) - \frac{6iz}{\pi}.
+    \]
+\end{corollary}
+
+\begin{proof}
+    Translation preserves $y$, and $\Im(-1/z) = y/|z|^2$. Thus $\widetilde G_2(-1/z) = z^2G_2(z) - 2\pi iz - \pi |z|^2/y = z^2\widetilde G_2(z)$. Since $S$ and $T$ generate the group, the transformation law follows. Substitute $\Im(\gamma z) = y/|cz + d|^2$ to recover the formula for $G_2$.
+\end{proof}
+
 \begin{definition}
+    An \termino{almost holomorphic modular form}\index[zh]{moxingshi@模形式!jihuquanchunmoxingshi@几乎全纯模形式}\index[en]{modular forms@modular forms!almost holomorphic modular form@almost holomorphic modular form} of weight $k$ for $\SL_2(\bbZ)$ is a function $F(z) = \sum_{r = 0}^p f_r(z)y^{-r}$ satisfying the weight-$k$ transformation law, with each $f_r$ holomorphic on $\calH$ and at $\infty$. Its holomorphic part $f_0$ is called a \termino{quasimodular form}\index[zh]{moxingshi@模形式!nimoxingshi@拟模形式}\index[en]{modular forms@modular forms!quasimodular form@quasimodular form}. For example, $G_2$ is the holomorphic part of $\widetilde G_2$.
+\end{definition}
+
+\subsection{The Discriminant and the Modular Invariant}\label{Sec:MF_discriminant}
+\begin{definition}\label{Def:MF_discriminant}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Def:MF_discriminant:1}.}}\par\nobreak
     Define
     \[
         g_2(z) \defeq 60G_4(z), \qquad g_3(z) \defeq 140G_6(z).
     \]
-    The \termino{discriminant function} is
+    The \termino{discriminant function}\index[en]{discriminant function@discriminant function}\index[zh]{panbieshihanshu@判别式函数} is
     \[
         \Delta : \calH \to \bbC, \quad z \mapsto g_2(z)^3 - 27g_3(z)^2.
     \]
@@ -719,7 +849,7 @@ Since $G_4 \in \mathcal{M}_4(\SL_2(\bbZ))$, $G_6 \in \mathcal{M}_6(\SL_2(\bbZ))$
 \end{remark}
 
 \begin{definition}
-    The \termino{modular invariant} is the function
+    The \termino{modular invariant}\index[en]{modular invariant@modular invariant}\index[zh]{mobubianliang@模不变量} is the function
     \[
         j : \calH \to \bbC, \quad z \mapsto 1728\frac{g_2(z)^3}{\Delta(z)}.
     \]
@@ -729,7 +859,82 @@ Since $G_4 \in \mathcal{M}_4(\SL_2(\bbZ))$, $G_6 \in \mathcal{M}_6(\SL_2(\bbZ))$
     Using the nonvanishing of $\Delta$ on $\calH$, the properties of $G_4$ and $\Delta$ show that $j$ is holomorphic on $\calH$ and invariant under $\SL_2(\bbZ)$. We will also see later that $j$ has a simple pole at $\infty$.
 \end{remark}
 
+
+% Modular forms for students, Sections 1.2.1, 1.2.3 and 1.4.1.
+\subsubsection{The Product Formula for the Discriminant}
+
+\begin{definition}
+    The \termino{Dedekind eta function}\index[zh]{Dedekindetahanshu@Dedekind $\eta$ 函数}\index[en]{dedekind eta function@Dedekind eta function} is
+    \[
+        \eta(z) \defeq e^{\pi iz/12}\prod_{n = 1}^{\infty}(1 - q^n), \qquad q = e^{2\pi iz}.
+    \]
+\end{definition}
+
+\begin{lemma}\label{Lem:MF_eta_transform}
+    We have $\eta(z + 1) = e^{\pi i/12}\eta(z)$ and $\eta(-1/z) = \sqrt{-iz}\,\eta(z)$, where the square root on the right half-plane takes the value $1$ at $1$.
+\end{lemma}
+
+\begin{proof}
+    The first identity follows from the definition. Since $\sum_{n \geq 1}\log(1 - q^n)$ converges normally on $|q| < 1$, the product has no zeros on $\calH$ and
+    \[
+        \frac{\eta'(z)}{\eta(z)} = \frac{\pi i}{12} - 2\pi i\sum_{n \geq 1}\frac{nq^n}{1 - q^n}
+        = \frac{\pi i}{12}E_2(z).
+    \]
+    By \phantomsection\label{Use:Cor:MF_G2_completion:1}\corref{Cor:MF_G2_completion},
+    \[
+        \frac{\dd}{\dd z}\log\eta(-1/z) = \frac{\pi i}{12z^2}E_2(-1/z)
+        = \frac{\pi i}{12}E_2(z) + \frac{1}{2z}
+        = \frac{\dd}{\dd z}\log\bigl(\sqrt{-iz}\,\eta(z)\bigr).
+    \]
+    The quotient is constant and its value at $i$ is $1$.
+\end{proof}
+
+\begin{corollary}\label{Cor:MF_Delta_product}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Cor:MF_Delta_product:1}.}}\par\nobreak
+    The product formula for the normalized modular discriminant is
+    \[
+        \Delta_{\mathrm{norm}}(z) = \eta(z)^{24} = q\prod_{n = 1}^{\infty}(1 - q^n)^{24}.
+    \]
+\end{corollary}
+
+\begin{proof}
+    The two transformation laws give $\eta^{24} \in \calS_{12}(\SL_2(\bbZ))$. Both $\eta^{24}$ and $\Delta_{\mathrm{norm}}$ have expansion $q + O(q^2)$. Their quotient $\Delta_{\mathrm{norm}}/\eta^{24}$ is holomorphic on $\calH$ and at $\infty$, hence constant by the weight-$0$ case of the \phantomsection\label{Use:Thm:MF_dimension_formulas:1}\namelink{Thm:MF_dimension_formulas}{dimension formulas} proved below. Its constant term is $1$.
+\end{proof}
+
+\begin{definition}
+    The \termino{Ramanujan tau function}\index[zh]{Ramanujantauhanshu@Ramanujan $\tau$ 函数}\index[en]{ramanujan tau function@Ramanujan tau function} is defined by
+    \[
+        \Delta_{\mathrm{norm}}(z) = \sum_{n \geq 1}\tau(n)q^n = q - 24q^2 + 252q^3 - 1472q^4 + 4830q^5 - 6048q^6 + \cdots.
+    \]
+\end{definition}
+
 \begin{remarkstar}
-    A goal of the course is to compute $\dim\mathcal{M}_k(\Gamma)$ and relate modular forms to the geometry of the modular curve $X(\Gamma)$, complex tori and elliptic curves.
+    As an exercise, use the dimensions in weights $8$, $10$ and $12$ and compare the first Fourier coefficients to show that
+    \[
+        E_4^2 = E_8, \qquad E_4E_6 = E_{10}, \qquad E_6^2 - E_{12} = -\frac{762048}{691}\Delta_{\mathrm{norm}}.
+    \]
+    Comparing the coefficients of $q^n$ in the first identity gives
+    \[
+        \sigma_7(n) = \sigma_3(n) + 120\sum_{m = 1}^{n - 1}\sigma_3(m)\sigma_3(n - m).
+    \]
+    Derive the analogous identity for $\sigma_9(n)$ from the second. In the last identity use $E_{12} = 1 + \frac{65520}{691}\sum_{n \geq 1}\sigma_{11}(n)q^n$ and reduce after clearing denominators to obtain $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$.
 \end{remarkstar}
+
+\begin{proposition}\label{Prop:MF_tau_relations}\leavevmode{\small\normalfont\textit{Cited on: \pageref{Use:Prop:MF_tau_relations:1}.}}\par\nobreak
+    For $(m,n) = 1$, $\tau(mn) = \tau(m)\tau(n)$. For a prime $p$ and $r \geq 1$,
+    \[
+        \tau(p^{r + 1}) = \tau(p)\tau(p^r) - p^{11}\tau(p^{r - 1}).
+    \]
+    The \termino{Ramanujan conjecture}\index[zh]{Ramanujancaixiang@Ramanujan 猜想}\index[en]{ramanujan conjecture@Ramanujan conjecture}, proved by Deligne, gives $|\tau(p)| \leq 2p^{11/2}$.
+\end{proposition}
+
+The first two assertions will follow from the action of Hecke operators on the one-dimensional space of cusp forms of weight $12$ for the full modular group.
+
+\subsubsection{The Fourier Expansion of the Modular Invariant}
+
+Substituting the normalized Eisenstein series into the definition of $j$ gives
+\[
+    j(z) = \frac{E_4(z)^3}{\Delta_{\mathrm{norm}}(z)}
+    = q^{-1} + 744 + 196884q + 21493760q^2 + 864299970q^3 + 20245856256q^4 + \cdots.
+\]
+In particular, $j$ has a simple pole at $\infty$. Since $E_4 \in \bbZ[[q]]$ and $\Delta_{\mathrm{norm}}/q$ has constant term $1$ and integral coefficients, all the Fourier coefficients of $j$ are integers.
 
